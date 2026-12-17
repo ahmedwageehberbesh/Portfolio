@@ -1,0 +1,472 @@
+# Professional Portfolio Website — Development Prompt
+
+## 1. Project Overview
+
+Build a modern, professional, fully responsive personal portfolio website for **Ahmed Wageeh**, a Software Engineer.
+
+The portfolio should communicate technical ability, engineering mindset, practical project experience, and continuous learning.
+
+This is not just a basic developer landing page. It should feel like a polished personal brand website that could be presented to recruiters, software companies, and potential clients.
+
+**Primary Goal:** Showcase my identity, technical skills, real-world projects, education, and current learning journey in software engineering.
+
+---
+
+## 2. Personal Brand & Identity
+
+**Name:** Ahmed Wageeh
+
+**Professional Title:** Software Engineer
+
+**Professional Focus:**
+- Flutter Development
+- Backend Development
+- Software Engineering
+- API Development and Integration
+- Database Design
+- Application Architecture
+
+**Current Learning Journey:**
+I am currently expanding my backend development and software engineering knowledge through the **.NET Stack**, focusing on:
+
+- C#
+- Object-Oriented Programming (OOP)
+- ASP.NET Core
+- Web API Development
+- Entity Framework Core
+- SQL Server
+- Clean Architecture and software design principles
+
+IMPORTANT: Present .NET as my current learning and professional development journey, NOT as an established professional specialization or years of experience.
+
+The portfolio should distinguish between:
+1. Technologies I actively work with.
+2. Technologies I have practical experience with.
+3. Technologies I am currently learning.
+
+Do not exaggerate my skills, experience, qualifications, or achievements.
+
+---
+
+## 3. Design Direction
+
+Create a premium, modern, technology-focused visual identity.
+
+### Visual Style
+- Dark theme as the default.
+- Deep navy background.
+- Blue and electric-blue gradients.
+- Subtle glowing effects.
+- Clean typography.
+- Modern layouts with generous spacing.
+- Glassmorphism only where it adds value.
+- Smooth and purposeful animations.
+- Professional visual hierarchy.
+
+### Suggested Color Palette
+- Primary Background: #080D1A
+- Secondary Background: #101A30
+- Primary Accent: #2563EB
+- Secondary Accent: #38BDF8
+- Text Primary: #F8FAFC
+- Text Secondary: #94A3B8
+
+Avoid excessive gradients, unnecessary animations, crowded layouts, and generic AI-generated website aesthetics.
+
+The final design should look custom-designed rather than like an ordinary portfolio template.
+
+---
+
+## 4. Website Structure
+
+Build a single-page portfolio with smooth scrolling and a responsive navigation bar.
+
+### Section 1: Hero Section
+
+Create a visually impressive introduction.
+
+Content:
+
+**Ahmed Wageeh**
+
+**Software Engineer**
+
+Suggested headline:
+
+"Building Software Solutions Through Code, Creativity, and Engineering."
+
+Supporting description:
+
+"I am a Software Engineer passionate about building practical applications, designing reliable backend systems, and creating meaningful digital experiences."
+
+Include:
+- My real personal photo.
+- A professional introduction.
+- View My Projects button.
+- Download My CV button.
+- GitHub link.
+- LinkedIn link.
+- Email contact link.
+
+Use a professional image container with subtle visual effects.
+
+Do not generate a fake personal photo or replace my actual photo with an AI-generated person.
+
+### Section 2: About Me
+
+Create an engaging introduction explaining my engineering mindset.
+
+Focus on:
+- My interest in software development.
+- My experience working on mobile and backend projects.
+- My interest in system architecture and database design.
+- My approach to solving technical problems.
+- My commitment to continuous learning and improvement.
+
+Avoid generic statements such as "I love coding" without meaningful context.
+
+### Section 3: Technical Skills
+
+Organize skills into visually clear categories.
+
+**Mobile Development**
+- Flutter
+- Dart
+- Firebase
+- State Management
+- REST API Integration
+
+**Backend Development**
+- Python
+- FastAPI
+- RESTful APIs
+- Authentication and Authorization
+- Backend Architecture
+
+**Databases**
+- MySQL
+- PostgreSQL
+- Database Design
+- SQL
+
+**Software Engineering**
+- Object-Oriented Programming
+- MVVM
+- Repository Pattern
+- API Design
+- Git and GitHub
+- Docker
+
+Use skill indicators or categorized cards.
+
+Do not invent proficiency percentages or display misleading skill levels.
+
+### Section 4: Current Learning Journey — .NET Stack
+
+This is an important and dedicated section.
+
+Create a visually distinctive section titled:
+
+**"Currently Exploring the .NET Ecosystem"**
+
+Supporting description:
+
+"Continuous learning is an essential part of my journey as a Software Engineer. I am currently strengthening my backend development skills and expanding my knowledge of the Microsoft .NET ecosystem."
+
+Show the learning path as a structured roadmap:
+
+**Phase 01 — C# Fundamentals**
+- C# Syntax
+- Data Types and Control Flow
+- Methods and Classes
+- Object-Oriented Programming
+- Encapsulation, Inheritance, Polymorphism, and Abstraction
+- Interfaces and Generics
+
+**Phase 02 — Advanced C# & Software Design**
+- Collections and LINQ
+- Exception Handling
+- Delegates and Events
+- Asynchronous Programming
+- SOLID Principles
+- Design Patterns
+
+**Phase 03 — ASP.NET Core**
+- ASP.NET Core Fundamentals
+- Dependency Injection
+- Middleware
+- RESTful Web APIs
+- Authentication and Authorization
+
+**Phase 04 — Data Access**
+- Entity Framework Core
+- LINQ
+- SQL Server
+- Database Relationships
+- Migrations
+
+**Phase 05 — Architecture & Professional Practices**
+- Clean Architecture
+- Repository Pattern
+- Unit Testing
+- Application Security
+- Performance and Scalability
+
+IMPORTANT:
+- Display this as a learning roadmap, not completed achievements.
+- Allow individual topics to have statuses such as Learning, Exploring, or Completed.
+- Make the roadmap easy to update.
+- Do not automatically mark any phase as completed.
+- Make it visually attractive without overwhelming the rest of the portfolio.
+
+### Section 5: Featured Projects
+
+This should be one of the strongest sections.
+
+Display projects using modern cards with screenshots, descriptions, technology tags, and links.
+
+#### Project 01 — Afifi Travel
+
+Category: Transportation & Booking Management System
+
+Description:
+
+"A transportation management and booking platform designed to streamline trip scheduling, reservations, customer management, and operational workflows."
+
+Potential highlights:
+- Flutter-based mobile applications.
+- Backend API development.
+- Trip and reservation management.
+- Authentication and authorization.
+- Payment integration.
+- Database design and business logic.
+
+Technologies:
+Flutter, Dart, Python, FastAPI, MySQL, Redis, Docker.
+
+#### Project 02 — NASQ
+
+Category: Multi-Tenant SaaS Booking Platform
+
+Description:
+
+"A scalable multi-tenant booking platform designed to serve multiple reservation businesses through a shared software infrastructure."
+
+Potential highlights:
+- Multi-tenant architecture.
+- Tenant and branch management.
+- Reservation workflows.
+- Authentication and user management.
+- Database architecture.
+- SaaS-oriented backend design.
+
+Technologies:
+Python, FastAPI, PostgreSQL, Redis.
+
+IMPORTANT:
+These projects should be presented accurately. Distinguish implemented features from planned or ongoing features.
+
+For each project provide:
+- Project title.
+- Short description.
+- My role.
+- Key contributions.
+- Technology stack.
+- Project screenshots.
+- GitHub link, if publicly available.
+- Live demo, if available.
+
+Do not fabricate project URLs or screenshots.
+
+### Section 6: Education & Certifications
+
+Create a professional timeline.
+
+Include the following information as editable content:
+
+- Communications and Electronics Engineering — University details to be provided.
+- ALX AICE.
+- ITI CS50.
+- GEI.
+
+Do not invent graduation dates, certificate titles, or achievements.
+
+### Section 7: Contact
+
+Create a clean contact section with:
+
+- Email.
+- LinkedIn.
+- GitHub.
+- Optional contact form.
+
+Suggested headline:
+
+"Have a Project or Opportunity in Mind?"
+
+Supporting text:
+
+"I'm always interested in connecting with developers, exploring opportunities, and working on meaningful software projects."
+
+---
+
+## 5. Bilingual Support
+
+The website must support both:
+
+- English (Default)
+- Arabic
+
+Requirements:
+- Add a clear language switcher in the navigation bar.
+- English layout: Left-to-Right (LTR).
+- Arabic layout: Right-to-Left (RTL).
+- Translate all content, navigation items, buttons, labels, and project descriptions.
+- Use appropriate Arabic typography.
+- Preserve the same visual quality in both languages.
+- Ensure RTL does not break layouts, animations, icons, or navigation.
+
+Do not simply translate individual words. Provide natural, professional Arabic translations.
+
+---
+
+## 6. Technical Requirements
+
+Use the following stack:
+
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+
+Architecture requirements:
+- Reusable components.
+- Clean and maintainable folder structure.
+- Separation of content and UI components.
+- Centralized portfolio data.
+- Strong TypeScript typing.
+- Reusable project cards.
+- Reusable skill components.
+- Reusable timeline components.
+- Centralized bilingual content.
+- Easy content updates without modifying multiple components.
+
+Avoid unnecessary dependencies.
+
+Do not build a backend unless there is a real requirement for one.
+
+---
+
+## 7. Responsive Design
+
+The website must work properly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile devices.
+
+Mobile requirements:
+- Responsive navigation.
+- Properly scaled typography.
+- Touch-friendly buttons.
+- Optimized images.
+- No horizontal overflow.
+- Proper Arabic RTL behavior.
+
+---
+
+## 8. Performance & Quality
+
+Implement:
+- SEO metadata.
+- Semantic HTML.
+- Accessible navigation.
+- Proper image optimization.
+- Lazy loading where appropriate.
+- Smooth scrolling.
+- Reduced-motion support.
+- Good Lighthouse performance.
+- Proper loading and error states where needed.
+
+Do not use excessive animation libraries or unnecessary visual effects.
+
+---
+
+## 9. Development Workflow
+
+Before implementation:
+
+1. Inspect the existing project structure.
+2. Identify the current framework and dependencies.
+3. Understand any existing code that should be preserved.
+4. Propose a clean implementation plan.
+5. Identify missing personal information and assets.
+
+During implementation:
+
+1. Build reusable components.
+2. Implement the design system.
+3. Build the complete page sections.
+4. Implement English and Arabic localization.
+5. Implement RTL/LTR switching.
+6. Integrate my actual personal photo.
+7. Add responsive behavior.
+8. Add subtle animations.
+9. Test all navigation and external links.
+10. Run the production build and resolve errors.
+
+Do not overwrite existing project files blindly.
+
+If the project already contains an implementation, improve and extend it rather than unnecessarily rebuilding everything.
+
+---
+
+## 10. Content & Asset Management
+
+Keep all editable personal information in centralized data files.
+
+For example:
+- Personal information.
+- Skills.
+- Projects.
+- Education.
+- Certifications.
+- Social links.
+- Learning roadmap.
+- English and Arabic translations.
+
+Use placeholders for information that I have not provided.
+
+Do not invent:
+- Phone numbers.
+- Email addresses.
+- University names.
+- Graduation dates.
+- Professional experience.
+- Certifications.
+- Social media URLs.
+- Project statistics.
+
+Use my uploaded personal photo as the actual profile image.
+
+---
+
+## 11. Final Expected Result
+
+Deliver a complete, production-ready personal portfolio website that:
+
+- Establishes a strong professional identity.
+- Clearly showcases my Software Engineering capabilities.
+- Highlights real-world projects.
+- Separates practical experience from current learning.
+- Includes a dedicated and updateable .NET learning roadmap.
+- Supports English and Arabic.
+- Provides a polished RTL experience.
+- Looks excellent on all screen sizes.
+- Is easy to maintain and extend.
+
+The final result should feel like a premium personal engineering brand, not a generic portfolio template.
+
+**Prioritize quality, clarity, authenticity, maintainability, and professional presentation over unnecessary visual complexity.**
