@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "generate:cv": "tsx scripts/generate-cv-pdf.ts",
+    "build": "npm run generate:cv && tsc && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {

@@ -12,5 +12,7 @@ export const profile = {
   github: 'https://github.com/ahmedwageehberbesh',
   linkedin: 'https://www.linkedin.com/in/ahmed-wageeh-berbesh',
   location: 'Al Qalyubiyah, Egypt',
-  cvPath: '/cv/Ahmed-Wageeh-CV.pdf',
+  cvFileName: 'Ahmed-Wageeh-CV.pdf',
+  /** Public path segment; use with import.meta.env.BASE_URL in the UI */
+  cvPath: 'cv/Ahmed-Wageeh-CV.pdf',
 } as const;

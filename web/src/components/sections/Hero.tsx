@@ -56,7 +56,12 @@ export function Hero() {
               {copy.hero.viewProjects}
             </ButtonLink>
             {profile.cvPath ? (
-              <ButtonLink href={profile.cvPath} variant="secondary" download>
+              <ButtonLink
+                href={`${import.meta.env.BASE_URL}${profile.cvPath}`}
+                variant="secondary"
+                download={profile.cvFileName}
+                type="application/pdf"
+              >
                 <Download className="size-4" aria-hidden />
                 {copy.hero.downloadCv}
               </ButtonLink>
