@@ -119,6 +119,8 @@ export const en = {
     githubLabel: 'GitHub',
     liveDemoLabel: 'Live demo',
     screenshotPlaceholder: 'Screenshot coming soon',
+    exploreCaseStudy: 'Explore Engineering Case Study',
+    conceptualVisualLabel: 'Conceptual system map',
     highlightStatus: {
       implemented: 'Implemented',
       'in-progress': 'In progress',
@@ -129,9 +131,13 @@ export const en = {
         title: 'Afifi Travel',
         category: 'Transportation & Booking Management System',
         description:
-          'A transportation management and booking platform designed to streamline trip scheduling, reservations, customer management, and operational workflows.',
-        role: '',
-        contributions: [],
+          'A production transportation platform connecting customer booking, driver execution, and back-office trip management.',
+        role: 'Software engineering — mobile, backend, API design, database, and payment integration',
+        contributions: [
+          'Designed and built customer, driver, and operations Flutter applications',
+          'FastAPI backend with layered use cases, repositories, and MySQL data model',
+          'Booking, seat holds, JWT auth across roles, and Paymob payment flows',
+        ],
         highlights: [
           { text: 'Flutter-based mobile applications' },
           { text: 'Backend API development' },
@@ -211,5 +217,36 @@ export const en = {
   theme: {
     switchToLight: 'Switch to light mode',
     switchToDark: 'Switch to dark mode',
+  },
+  caseStudy: {
+    backToProjects: 'Back to projects',
+    tableOfContents: 'On this page',
+    onThisPage: 'Sections',
+    capabilityStatus: {
+      implemented: 'Shipped',
+      'in-progress': 'Evolving',
+      planned: 'Planned',
+    },
+    workflowLabels: {
+      trigger: 'Trigger',
+      steps: 'Main steps',
+      validation: 'Validation',
+      components: 'System components',
+      outcome: 'Outcome',
+      failures: 'Failure handling',
+    },
+    solutionLabels: {
+      purpose: 'Purpose',
+      value: 'Business value',
+      components: 'Main components',
+    },
+    decisionLabels: {
+      problem: 'Problem addressed',
+      rationale: 'Why it fits',
+      alternatives: 'Alternatives',
+      tradeoffs: 'Trade-offs',
+      role: 'Architectural role',
+    },
+    architectureRequestFlow: 'Request flow',
   },
 } satisfies PortfolioCopy;

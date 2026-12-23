@@ -4,6 +4,7 @@ import type { Locale, PortfolioCopy } from './types';
 
 export const copyByLocale: Record<Locale, PortfolioCopy> = { en, ar };
 
+export * from './case-studies';
 export * from './education';
 export * from './profile';
 export * from './projects';

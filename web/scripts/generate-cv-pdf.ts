@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 import PDFDocument from 'pdfkit';
 
+type PdfDoc = InstanceType<typeof PDFDocument>;
+
 import { atsCv } from '../src/content/cv.ts';
 import { profile } from '../src/content/profile.ts';
 
@@ -17,7 +19,7 @@ const SECTION_SIZE = 11.5;
 const NAME_SIZE = 16;
 const TITLE_SIZE = 11;
 
-function sectionHeading(doc: PDFKit.PDFDocument, title: string) {
+function sectionHeading(doc: PdfDoc, title: string) {
   doc.moveDown(0.6);
   doc.font('Helvetica-Bold').fontSize(SECTION_SIZE).fillColor('#111111').text(title.toUpperCase());
   doc.moveDown(0.25);
@@ -30,14 +32,14 @@ function sectionHeading(doc: PDFKit.PDFDocument, title: string) {
   doc.moveDown(0.35);
 }
 
-function body(doc: PDFKit.PDFDocument, text: string) {
+function body(doc: PdfDoc, text: string) {
   doc.font('Helvetica').fontSize(BODY_SIZE).fillColor('#222222').text(text, {
     align: 'left',
     lineGap: 2,
   });
 }
 
-function bullets(doc: PDFKit.PDFDocument, items: readonly string[]) {
+function bullets(doc: PdfDoc, items: readonly string[]) {
   for (const item of items) {
     doc.font('Helvetica').fontSize(BODY_SIZE).fillColor('#222222').text(`• ${item}`, {
       indent: 12,

@@ -119,6 +119,8 @@ export const ar = {
     githubLabel: 'GitHub',
     liveDemoLabel: 'عرض مباشر',
     screenshotPlaceholder: 'لقطة الشاشة قريباً',
+    exploreCaseStudy: 'استكشف دراسة الحالة الهندسية',
+    conceptualVisualLabel: 'خريطة نظام مفاهيمية',
     highlightStatus: {
       implemented: 'مُنفَّذ',
       'in-progress': 'قيد التنفيذ',
@@ -126,12 +128,16 @@ export const ar = {
     },
     items: {
       'afifi-travel': {
-        title: 'عفيفي ترافل',
+        title: 'العفيفي ترافيل',
         category: 'نظام إدارة النقل والحجوزات',
         description:
-          'منصة لإدارة النقل والحجز تبسّط جدولة الرحلات والحجوزات وإدارة العملاء وسير العمل التشغيلي.',
-        role: '',
-        contributions: [],
+          'منصة نقل إنتاجية تربط حجز العملاء وتنفيذ السائقين وإدارة الرحلات في الخلفية.',
+        role: 'هندسة برمجيات — جوال، خلفية، تصميم API، قواعد بيانات، وتكامل الدفع',
+        contributions: [
+          'تصميم وبناء تطبيقات Flutter للعملاء والسائقين والعمليات',
+          'خلفية FastAPI بطبقات use cases وrepositories ونموذج MySQL',
+          'الحجز، hold للمقاعد، مصادقة JWT حسب الأدوار، وتدفقات Paymob',
+        ],
         highlights: [
           { text: 'تطبيقات جوال بـ Flutter' },
           { text: 'تطوير واجهات API للخلفية' },
@@ -211,5 +217,36 @@ export const ar = {
   theme: {
     switchToLight: 'التبديل إلى الوضع النهاري',
     switchToDark: 'التبديل إلى الوضع الليلي',
+  },
+  caseStudy: {
+    backToProjects: 'العودة إلى المشاريع',
+    tableOfContents: 'في هذه الصفحة',
+    onThisPage: 'الأقسام',
+    capabilityStatus: {
+      implemented: 'منشور',
+      'in-progress': 'قيد التطوير',
+      planned: 'مخطط',
+    },
+    workflowLabels: {
+      trigger: 'المُحفّز',
+      steps: 'الخطوات الرئيسية',
+      validation: 'التحقق',
+      components: 'مكوّنات النظام',
+      outcome: 'النتيجة',
+      failures: 'معالجة الفشل',
+    },
+    solutionLabels: {
+      purpose: 'الغرض',
+      value: 'القيمة التجارية',
+      components: 'المكوّنات الرئيسية',
+    },
+    decisionLabels: {
+      problem: 'المشكلة',
+      rationale: 'لماذا يصلح',
+      alternatives: 'بدائل',
+      tradeoffs: 'مفاضلات',
+      role: 'الدور في البنية',
+    },
+    architectureRequestFlow: 'مسار الطلب',
   },
 } satisfies PortfolioCopy;

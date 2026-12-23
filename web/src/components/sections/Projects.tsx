@@ -1,7 +1,8 @@
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 
-import { projects } from '../../content';
+import { caseStudyPath, projects } from '../../content';
 import { useLanguage } from '../../context/LanguageContext';
+import { ConceptualProjectVisual } from '../case-study/ConceptualProjectVisual';
 import { Section } from '../layout/Section';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Reveal } from '../ui/Reveal';
@@ -25,6 +26,8 @@ export function Projects() {
                     screenshot={project.screenshot}
                     title={item.title}
                     placeholder={copy.projects.screenshotPlaceholder}
+                    conceptualLabel={copy.projects.conceptualVisualLabel}
+                    showConceptual={Boolean(project.caseStudyId)}
                   />
                   <div className="flex flex-col gap-5 p-6 md:p-8">
                     <div>
@@ -86,6 +89,17 @@ export function Projects() {
                       </ul>
                     ) : null}
 
+                    {project.caseStudyId ? (
+                      <ButtonLink
+                        href={caseStudyPath(project.caseStudyId)}
+                        variant="primary"
+                        className="mt-auto w-fit"
+                      >
+                        {copy.projects.exploreCaseStudy}
+                        <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+                      </ButtonLink>
+                    ) : null}
+
                     <ProjectLinks
                       github={project.github}
                       live={project.live}
@@ -107,10 +121,14 @@ function ProjectMedia({
   screenshot,
   title,
   placeholder,
+  conceptualLabel,
+  showConceptual,
 }: {
   screenshot: string;
   title: string;
   placeholder: string;
+  conceptualLabel: string;
+  showConceptual: boolean;
 }) {
   return (
     <div className="flex min-h-48 items-center justify-center border-b border-border bg-bg-muted p-8 lg:min-h-full lg:border-b-0 lg:border-e">
@@ -121,6 +139,8 @@ function ProjectMedia({
           className="max-h-64 w-full rounded-lg object-cover shadow-lg lg:max-h-80"
           loading="lazy"
         />
+      ) : showConceptual ? (
+        <ConceptualProjectVisual title={title} label={conceptualLabel} />
       ) : (
         <div className="flex h-full min-h-[12rem] w-full flex-col items-center justify-center rounded-lg border border-dashed border-border p-6 text-center">
           <span className="font-display text-xl font-semibold text-text-primary">{title}</span>

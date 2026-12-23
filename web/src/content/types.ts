@@ -76,8 +76,37 @@ export interface PortfolioCopy {
     githubLabel: string;
     liveDemoLabel: string;
     screenshotPlaceholder: string;
+    exploreCaseStudy: string;
+    conceptualVisualLabel: string;
     highlightStatus: Record<HighlightStatus, string>;
     items: Record<string, ProjectCopy>;
+  };
+  caseStudy: {
+    backToProjects: string;
+    tableOfContents: string;
+    onThisPage: string;
+    capabilityStatus: Record<HighlightStatus, string>;
+    workflowLabels: {
+      trigger: string;
+      steps: string;
+      validation: string;
+      components: string;
+      outcome: string;
+      failures: string;
+    };
+    solutionLabels: {
+      purpose: string;
+      value: string;
+      components: string;
+    };
+    decisionLabels: {
+      problem: string;
+      rationale: string;
+      alternatives: string;
+      tradeoffs: string;
+      role: string;
+    };
+    architectureRequestFlow: string;
   };
   education: {
     title: string;
