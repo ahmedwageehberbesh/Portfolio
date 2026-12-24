@@ -9,6 +9,8 @@ export const profile = {
    * without opening the visitor's mail app. Use this OR `email` (mailto fallback).
    */
   web3formsAccessKey: '' as string,
+  /** International format, digits only. Leave empty to hide the WhatsApp button. */
+  whatsapp: '201125164538' as string,
   github: 'https://github.com/ahmedwageehberbesh',
   linkedin: 'https://www.linkedin.com/in/ahmed-wageeh-berbesh',
   location: 'Al Qalyubiyah, Egypt',

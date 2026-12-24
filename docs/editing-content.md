@@ -5,12 +5,12 @@ All content is in `web/src/content/`. You rarely need to touch a component to ch
 | To change | Edit |
 |---|---|
 | Any text on the page | `en.ts` and `ar.ts` |
-| Email, links, photo path, contact form key | `profile.ts` |
+| Email, WhatsApp, links, photo path, contact form key | `profile.ts` |
 | Project technologies and links | `projects.ts` |
 | Skills and where they were used | `skills.ts` |
 | Education dates | `education.ts` |
 | .NET learning progress | `roadmap.ts` |
-| Case study | `case-studies/afifi-travel.en.ts` and `.ar.ts` |
+| Case studies | `case-studies/<project>.en.ts` and `.ar.ts` |
 | CV | `cv.ts` |
 
 Every text needs both languages. `npx tsc` reports most missing keys, but project, education and learning texts are looked up by id, so check those in the browser too.
@@ -22,6 +22,15 @@ Every text needs both languages. `npx tsc` reports most missing keys, but projec
 3. In `skills.ts`, add the project to the `evidence` of each skill it used.
 
 A project without a case study shows its `highlights`. A project with one gets the large layout, and shows its `contributions` and the case study's audiences.
+
+### Add a case study
+
+1. In `case-studies/`, write `<project>.en.ts` and `<project>.ar.ts`. Copy `nasq.en.ts` as a start.
+2. Add the id and both files in `case-studies/index.ts`.
+3. Describe its diagrams in `case-studies/diagrams.ts`.
+4. Set `caseStudyId` on the project in `projects.ts`.
+
+Mark unfinished features as `in-progress` or `planned`.
 
 ## Update a skill
 

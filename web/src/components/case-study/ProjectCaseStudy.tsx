@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { getCaseStudy, type CaseStudyId } from '../../content/case-studies';
+import { caseStudyDiagrams, getCaseStudy, type CaseStudyId } from '../../content/case-studies';
 import type { CaseStudyWorkflow } from '../../content/case-studies/types';
 import type { PortfolioCopy } from '../../content/types';
 import { useLanguage } from '../../context/LanguageContext';
@@ -37,8 +37,8 @@ export function ProjectCaseStudy({ id }: { id: CaseStudyId }) {
             <ProblemSection data={data} />
             <SolutionSection data={data} ui={ui} />
             <ContributionsSection data={data} />
-            <ArchitectureSection data={data} ui={ui} />
-            <WorkflowsSection data={data} ui={ui} />
+            <ArchitectureSection id={id} data={data} ui={ui} />
+            <WorkflowsSection id={id} data={data} ui={ui} />
             <DecisionsSection data={data} ui={ui} />
             <ChallengesSection data={data} />
             <TechnologySection data={data} />
@@ -176,9 +176,11 @@ function ContributionsSection({ data }: { data: ReturnType<typeof getCaseStudy> 
 }
 
 function ArchitectureSection({
+  id,
   data,
   ui,
 }: {
+  id: CaseStudyId;
   data: ReturnType<typeof getCaseStudy>;
   ui: PortfolioCopy['caseStudy'];
 }) {
@@ -189,7 +191,7 @@ function ArchitectureSection({
         title={data.architecture.title}
         subtitle={data.architecture.intro}
       />
-      <ArchitectureExplorer data={data} />
+      <ArchitectureExplorer key={id} id={id} data={data} />
       <CaseStudyCard>
         <h3 className="text-sm font-semibold text-text-primary">{ui.architectureRequestFlow}</h3>
         <ol className="mt-3 list-decimal space-y-2 ps-5 text-sm text-text-secondary">
@@ -200,24 +202,28 @@ function ArchitectureSection({
         <p className="mt-4 text-sm leading-relaxed text-text-secondary">{data.architecture.separation}</p>
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">{data.architecture.integrations}</p>
       </CaseStudyCard>
-        <CaseStudyDiagram id="client-api" caption={data.diagramCaptions['client-api']} />
-        <CaseStudyDiagram id="data-model" caption={data.diagramCaptions['data-model']} />
+      {caseStudyDiagrams[id].architecture.map((diagram) => (
+        <CaseStudyDiagram key={diagram} id={diagram} caption={data.diagramCaptions[diagram] ?? ''} />
+      ))}
     </section>
   );
 }
 
 function WorkflowsSection({
+  id,
   data,
   ui,
 }: {
+  id: CaseStudyId;
   data: ReturnType<typeof getCaseStudy>;
   ui: PortfolioCopy['caseStudy'];
 }) {
   return (
     <section className="space-y-6">
       <CaseStudySectionHeading id="workflows" title={data.workflows.title} subtitle={data.workflows.intro} />
-        <CaseStudyDiagram id="booking" caption={data.diagramCaptions.booking} />
-        <CaseStudyDiagram id="payment" caption={data.diagramCaptions.payment} />
+      {caseStudyDiagrams[id].workflows.map((diagram) => (
+        <CaseStudyDiagram key={diagram} id={diagram} caption={data.diagramCaptions[diagram] ?? ''} />
+      ))}
       <div className="space-y-6">
         {data.workflows.items.map((wf) => (
           <CaseStudyCard key={wf.id}>

@@ -120,7 +120,7 @@ export const en = {
   projects: {
     title: 'Projects',
     subtitle:
-      'Two booking systems: one built for a single bus operator, one shared by many businesses.',
+      'Two booking systems: one built for a single bus operator, one shared by many transport companies.',
     roleLabel: 'Role',
     contributionsLabel: 'Key contributions',
     technologiesLabel: 'Technologies',
@@ -155,19 +155,16 @@ export const en = {
       },
       nasq: {
         title: 'NASQ',
-        category: 'Multi-Tenant SaaS Booking Platform',
+        category: 'Multi-Tenant Booking Platform for Transport Companies',
         description:
-          'A scalable multi-tenant booking platform designed to serve multiple reservation businesses through a shared software infrastructure.',
-        role: '',
-        contributions: [],
-        highlights: [
-          { text: 'Multi-tenant architecture' },
-          { text: 'Tenant and branch management' },
-          { text: 'Reservation workflows' },
-          { text: 'Authentication and user management' },
-          { text: 'Database architecture' },
-          { text: 'SaaS-oriented backend design' },
+          'A shared platform where many transport companies run their bookings, trips and payments, each with its own separate data. In active development since November 2026.',
+        role: 'Software engineering: backend, database and mobile',
+        contributions: [
+          'FastAPI backend with a separate PostgreSQL schema and encryption key for each company',
+          'Seat booking, transfers and a payment ledger, with row locks against double booking',
+          'Flutter apps for company admins and for drivers, with a live passenger list',
         ],
+        highlights: [],
       },
     },
   },
@@ -199,6 +196,8 @@ export const en = {
     emailLabel: 'Email',
     copyEmail: 'Copy email address',
     copied: 'Copied',
+    whatsapp: 'Message me on WhatsApp',
+    whatsappText: 'Hello Ahmed, I found you through your portfolio.',
     location: 'Al Qalyubiyah, Egypt',
     form: {
       name: 'Name',
@@ -237,8 +236,8 @@ export const en = {
     tableOfContents: 'On this page',
     onThisPage: 'Sections',
     capabilityStatus: {
-      implemented: 'Shipped',
-      'in-progress': 'Evolving',
+      implemented: 'Built',
+      'in-progress': 'In progress',
       planned: 'Planned',
     },
     workflowLabels: {
@@ -265,26 +264,11 @@ export const en = {
     explorer: {
       hint: 'Select any part to see what it does and what it talks to.',
       connects: 'Connects to',
-      nodes: {
-        customer: 'Customer app',
-        driver: 'Driver app',
-        admin: 'Admin app',
-        api: 'FastAPI',
-        usecases: 'Use cases and services',
-        repositories: 'Repositories',
-        mysql: 'MySQL',
-        redis: 'Redis',
-        paymob: 'Paymob',
-        fcm: 'FCM push',
-      },
-      redis: 'Speeds up repeated trip reads and holds short-lived OTP codes. Bookings are never stored here.',
-      paymob: 'Takes card and wallet payments, then confirms them later through a signed webhook to the API.',
-      fcm: 'Delivers push notifications to the mobile apps.',
     },
   },
   booking: {
     label: 'Seat booking demo',
-    route: 'Cairo to Alexandria',
+    route: 'Cairo to Dahab',
     note: 'Simulation with sample data, based on the rules I built for Afifi Travel.',
     front: 'Front',
     seat: 'Seat {n}',

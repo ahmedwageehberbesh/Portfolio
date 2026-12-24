@@ -237,30 +237,58 @@ export const afifiTravelCaseStudyEn: CaseStudyCopy = {
     title: 'System architecture',
     intro:
       'The diagram is a conceptual view of how clients, APIs, domain logic, data, and external services connect. It is not a literal production network map.',
-    diagramCaption: 'High-level component view (conceptual)',
-    layers: [
-      {
-        name: 'Client applications',
-        responsibility:
-          'Flutter apps for customers, drivers, and operations—UI state, navigation, and API clients only.',
+    parts: {
+      customer: {
+        label: 'Customer app',
+        detail:
+          'Search trips, hold seats, pay online, and manage bookings from a dedicated mobile app.',
       },
-      {
-        name: 'API layer',
-        responsibility: 'FastAPI routes, auth dependencies, request/response mapping—no embedded SQL.',
+      driver: {
+        label: 'Driver app',
+        detail:
+          'View assigned trips, passenger lists, boarding (including QR), collections, and trip status updates.',
       },
-      {
-        name: 'Application / use cases',
-        responsibility: 'Orchestrate bookings, payments, trips, and notifications; enforce business rules.',
+      admin: {
+        label: 'Admin app',
+        detail:
+          'Configure trips and routes, manage bookings and customers, run manifest reports (including PDF), and monitor operational data.',
       },
-      {
-        name: 'Data access',
-        responsibility: 'Repositories and services executing SQLAlchemy queries and domain helpers.',
+      api: {
+        label: 'FastAPI',
+        detail:
+          'FastAPI routes, auth dependencies, request/response mapping—no embedded SQL.',
       },
-      {
-        name: 'MySQL',
-        responsibility: 'System of record for trips, bookings, customers, payments, and operational history.',
+      usecases: {
+        label: 'Use cases and services',
+        detail:
+          'Orchestrate bookings, payments, trips, and notifications; enforce business rules.',
       },
-    ],
+      repositories: {
+        label: 'Repositories',
+        detail:
+          'Repositories and services executing SQLAlchemy queries and domain helpers.',
+      },
+      mysql: {
+        label: 'MySQL',
+        detail:
+          'System of record for trips, bookings, customers, payments, and operational history.',
+      },
+      redis: {
+        label: 'Redis',
+        detail:
+          'Speeds up repeated trip reads and holds short-lived OTP codes. Bookings are never stored here.',
+      },
+      paymob: {
+        label: 'Paymob',
+        detail:
+          'Takes card and wallet payments, then confirms them later through a signed webhook to the API.',
+      },
+      fcm: {
+        label: 'FCM push',
+        detail:
+          'Delivers push notifications to the mobile apps.',
+      },
+    },
     requestFlow: [
       'Mobile UI dispatches an action to a Cubit, which calls a repository.',
       'Repository issues an HTTP request with the stored access token.',
@@ -546,7 +574,6 @@ export const afifiTravelCaseStudyEn: CaseStudyCopy = {
     body: 'This case study showcases my engineering contributions to Afifi Travel. Certain internal implementation details and proprietary information have intentionally been omitted to respect data privacy and company confidentiality.',
   },
   diagramCaptions: {
-    architecture: 'Conceptual system architecture',
     booking: 'Passenger booking workflow (simplified)',
     payment: 'Paymob payment notification flow',
     'client-api': 'Mobile client to backend communication',

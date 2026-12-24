@@ -6,18 +6,6 @@ export type TopicStatus = 'exploring' | 'learning' | 'completed';
 
 export type HighlightStatus = 'implemented' | 'in-progress' | 'planned';
 
-export type ArchitectureNodeId =
-  | 'customer'
-  | 'driver'
-  | 'admin'
-  | 'api'
-  | 'usecases'
-  | 'repositories'
-  | 'mysql'
-  | 'redis'
-  | 'paymob'
-  | 'fcm';
-
 export interface NavItem {
   id: string;
   label: string;
@@ -127,10 +115,6 @@ export interface PortfolioCopy {
     explorer: {
       hint: string;
       connects: string;
-      nodes: Record<ArchitectureNodeId, string>;
-      redis: string;
-      paymob: string;
-      fcm: string;
     };
   };
   education: {
@@ -144,6 +128,9 @@ export interface PortfolioCopy {
     emailLabel: string;
     copyEmail: string;
     copied: string;
+    whatsapp: string;
+    /** First message, filled in for the visitor. */
+    whatsappText: string;
     location: string;
     form: {
       name: string;
