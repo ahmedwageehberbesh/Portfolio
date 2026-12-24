@@ -4,109 +4,146 @@ import { fileURLToPath } from 'node:url';
 
 import PDFDocument from 'pdfkit';
 
-type PdfDoc = InstanceType<typeof PDFDocument>;
-
 import { atsCv } from '../src/content/cv.ts';
 import { profile } from '../src/content/profile.ts';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const outDir = path.join(__dirname, '../public/cv');
-const outFile = path.join(outDir, atsCv.fileName);
+/*
+ * ATS-safe layout: one column, real text in reading order, standard fonts,
+ * no tables, icons, images, headers or footers. Color is decoration only.
+ */
+const outFile = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../public/cv',
+  atsCv.fileName,
+);
 
-const PAGE_MARGIN = 54;
-const BODY_SIZE = 10.5;
-const SECTION_SIZE = 11.5;
-const NAME_SIZE = 16;
-const TITLE_SIZE = 11;
+const MARGIN_X = 50;
+const MARGIN_Y = 42;
+const SIZE = 10;
+const INK = '#1b1f4b';
+const TEXT = '#1f2233';
+const MUTED = '#4c517b';
+/*
+ * Any word spacing makes PDFKit write each word separately. Without it, kerning
+ * can shrink a space so much that some readers join two words together.
+ */
+const WORDS = { wordSpacing: 0.2 };
+const REGULAR = 'Helvetica';
+const BOLD = 'Helvetica-Bold';
 
-function sectionHeading(doc: PdfDoc, title: string) {
-  doc.moveDown(0.6);
-  doc.font('Helvetica-Bold').fontSize(SECTION_SIZE).fillColor('#111111').text(title.toUpperCase());
-  doc.moveDown(0.25);
+const doc = new PDFDocument({
+  size: 'A4',
+  margins: { top: MARGIN_Y, bottom: MARGIN_Y, left: MARGIN_X, right: MARGIN_X },
+  lang: 'en',
+  displayTitle: true,
+  info: {
+    Title: `${profile.name} - ${profile.professionalTitle} - CV`,
+    Author: profile.name,
+    Subject: 'Curriculum Vitae',
+    Keywords: atsCv.skills.map(([, items]) => items).join(', '),
+  },
+});
+let pages = 1;
+doc.on('pageAdded', () => {
+  pages += 1;
+});
+
+const width = doc.page.width - MARGIN_X * 2;
+
+function line(text: string, { font = REGULAR, size = SIZE, color = TEXT } = {}) {
+  doc.font(font).fontSize(size).fillColor(color).text(text, MARGIN_X, doc.y, { width, lineGap: 2, ...WORDS });
+}
+
+function section(title: string) {
+  doc.y += 9;
+  line(title, { font: BOLD, size: 12.5, color: INK });
   doc
-    .strokeColor('#cccccc')
-    .lineWidth(0.5)
-    .moveTo(PAGE_MARGIN, doc.y)
-    .lineTo(doc.page.width - PAGE_MARGIN, doc.y)
+    .strokeColor(INK)
+    .lineWidth(0.8)
+    .moveTo(MARGIN_X, doc.y)
+    .lineTo(MARGIN_X + width, doc.y)
     .stroke();
-  doc.moveDown(0.35);
+  doc.y += 5;
 }
 
-function body(doc: PdfDoc, text: string) {
-  doc.font('Helvetica').fontSize(BODY_SIZE).fillColor('#222222').text(text, {
-    align: 'left',
-    lineGap: 2,
-  });
+function labelled(label: string, text: string) {
+  doc
+    .font(BOLD)
+    .fontSize(SIZE)
+    .fillColor(TEXT)
+    .text(`${label}: `, MARGIN_X, doc.y, { width, lineGap: 2.5, continued: true, ...WORDS })
+    .font(REGULAR)
+    .text(text);
 }
 
-function bullets(doc: PdfDoc, items: readonly string[]) {
-  for (const item of items) {
-    doc.font('Helvetica').fontSize(BODY_SIZE).fillColor('#222222').text(`• ${item}`, {
-      indent: 12,
-      lineGap: 2,
-    });
+function bullet(text: string) {
+  const indent = 12;
+  const y = doc.y;
+  doc.font(REGULAR).fontSize(SIZE).fillColor(TEXT);
+  doc.text('•', MARGIN_X + 2, y, { lineBreak: false });
+  doc.text(text, MARGIN_X + indent, y, { width: width - indent, lineGap: 2, ...WORDS });
+}
+
+/** Written as one text so the separators keep their spaces; links are laid on top. */
+function contactLine(items: { text: string; link?: string }[]) {
+  const separator = ' | ';
+  const y = doc.y;
+  line(items.map((item) => item.text).join(separator), { color: MUTED });
+  const height = doc.y - y;
+  let x = MARGIN_X;
+  for (const { text, link } of items) {
+    const itemWidth = doc.widthOfString(text, WORDS);
+    if (link) doc.link(x, y, itemWidth, height, link);
+    x += itemWidth + doc.widthOfString(separator, WORDS);
   }
 }
 
-fs.mkdirSync(outDir, { recursive: true });
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
 
-const doc = new PDFDocument({
-  size: 'LETTER',
-  margins: { top: PAGE_MARGIN, bottom: PAGE_MARGIN, left: PAGE_MARGIN, right: PAGE_MARGIN },
-  info: {
-    Title: `${profile.name} — CV`,
-    Author: profile.name,
-    Subject: 'Resume',
-  },
-});
-
+fs.mkdirSync(path.dirname(outFile), { recursive: true });
 doc.pipe(fs.createWriteStream(outFile));
 
-doc.font('Helvetica-Bold').fontSize(NAME_SIZE).fillColor('#000000').text(profile.name);
-doc.moveDown(0.15);
-doc.font('Helvetica').fontSize(TITLE_SIZE).fillColor('#333333').text(profile.professionalTitle);
-doc.moveDown(0.35);
+line(profile.name, { font: BOLD, size: 23, color: INK });
+line(profile.professionalTitle, { size: 12.5, color: MUTED });
+doc.y += 3;
+contactLine([
+  { text: profile.location },
+  ...(atsCv.phone ? [{ text: atsCv.phone, link: `tel:${atsCv.phone.replace(/\s/g, '')}` }] : []),
+  { text: profile.email, link: `mailto:${profile.email}` },
+]);
+contactLine([
+  { text: bare(profile.linkedin), link: profile.linkedin },
+  { text: bare(profile.github), link: profile.github },
+]);
 
-const contactParts = [
-  profile.location,
-  profile.email,
-  profile.linkedin.replace(/^https?:\/\//, ''),
-  profile.github.replace(/^https?:\/\//, ''),
-].filter(Boolean);
-body(doc, contactParts.join(' | '));
+section('Summary');
+line(atsCv.summary);
 
-sectionHeading(doc, 'Professional Summary');
-body(doc, atsCv.summary);
+section('Skills');
+for (const [label, items] of atsCv.skills) labelled(label!, items!);
 
-sectionHeading(doc, 'Technical Skills');
-for (const line of atsCv.skills) {
-  body(doc, line);
-  doc.moveDown(0.15);
-}
+section('Projects');
+atsCv.projects.forEach((project, i) => {
+  if (i > 0) doc.y += 6;
+  line(project.name, { font: BOLD, size: 11 });
+  const meta = [project.role, project.dates].filter(Boolean).join(' | ');
+  if (meta) line(meta, { color: MUTED });
+  labelled('Technologies', project.technologies);
+  doc.y += 1;
+  project.bullets.forEach(bullet);
+});
 
-sectionHeading(doc, 'Certifications');
-bullets(doc, atsCv.certifications);
-
-sectionHeading(doc, 'Selected Projects');
-for (const project of atsCv.projects) {
-  doc.font('Helvetica-Bold').fontSize(BODY_SIZE).fillColor('#111111').text(project.name);
-  doc.moveDown(0.1);
-  doc.font('Helvetica-Oblique').fontSize(BODY_SIZE).fillColor('#444444').text(project.line);
-  doc.moveDown(0.15);
-  bullets(doc, project.bullets);
-  doc.moveDown(0.25);
-}
-
-sectionHeading(doc, 'Education');
+section('Education');
 for (const entry of atsCv.education) {
-  doc.font('Helvetica-Bold').fontSize(BODY_SIZE).fillColor('#111111').text(entry.heading);
-  doc.font('Helvetica').fontSize(BODY_SIZE).fillColor('#444444').text(entry.meta);
-  doc.moveDown(0.2);
+  line(entry.title, { font: BOLD });
+  line(entry.detail, { color: MUTED });
 }
 
-sectionHeading(doc, 'Continuous Learning');
-body(doc, atsCv.learning);
+section('Certifications and Training');
+atsCv.certifications.forEach(bullet);
 
+const bottom = Math.round(doc.page.height - MARGIN_Y - doc.y);
 doc.end();
 
-console.log(`Wrote ATS CV: ${outFile}`);
+console.log(`Wrote ${outFile} (${pages} page${pages === 1 ? '' : 's'}, ${bottom}pt free)`);
+if (pages > 1) console.warn('The CV no longer fits on one page. Shorten src/content/cv.ts.');
