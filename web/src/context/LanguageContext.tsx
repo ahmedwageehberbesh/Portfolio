@@ -55,10 +55,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = dir;
-    document.title = copy.meta.title;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', copy.meta.description);
-  }, [locale, dir, copy.meta.title, copy.meta.description]);
+  }, [locale, dir, copy.meta.description]);
 
   const value = useMemo(
     () => ({ locale, copy, setLocale, toggleLocale, dir }),

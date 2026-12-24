@@ -3,14 +3,13 @@ import { diagramColors as c } from './diagramTheme';
 
 interface DiagramProps {
   caption: string;
-  dir: 'ltr' | 'rtl';
 }
 
 function DiagramFrame({ caption, children }: { caption: string; children: React.ReactNode }) {
   return (
-    <figure className="overflow-hidden rounded-xl border border-border bg-bg-muted/50 p-4 md:p-6">
-      <div className="w-full overflow-x-auto">{children}</div>
-      <figcaption className="mt-3 text-center text-xs text-text-secondary">{caption}</figcaption>
+    <figure className="overflow-hidden rounded-2xl bg-bg-card p-4 md:p-6">
+      <div className="w-full overflow-x-auto" dir="ltr" tabIndex={0}>{children}</div>
+      <figcaption className="mt-3 text-sm text-text-secondary">{caption}</figcaption>
     </figure>
   );
 }
@@ -50,13 +49,13 @@ function Box({
         y={y + (sub ? h / 2 - 6 : h / 2 + 4)}
         textAnchor="middle"
         fill={c.text}
-        fontSize={11}
+        fontSize={13}
         fontWeight={strong ? 600 : 500}
       >
         {label}
       </text>
       {sub ? (
-        <text x={x + w / 2} y={y + h / 2 + 12} textAnchor="middle" fill={c.textMuted} fontSize={9}>
+        <text x={x + w / 2} y={y + h / 2 + 12} textAnchor="middle" fill={c.textMuted} fontSize={11}>
           {sub}
         </text>
       ) : null}
@@ -80,40 +79,11 @@ function ArrowDefs() {
   );
 }
 
-export function ArchitectureDiagram({ caption }: DiagramProps) {
-  return (
-    <DiagramFrame caption={caption}>
-      <svg viewBox="0 0 640 420" className="mx-auto min-w-[320px] max-w-full" role="img" aria-label={caption}>
-        <ArrowDefs />
-        <Box x={40} y={24} w={160} h={44} label="Customer app" />
-        <Box x={240} y={24} w={160} h={44} label="Driver app" />
-        <Box x={440} y={24} w={160} h={44} label="Admin app" />
-        <Arrow x1={120} y1={68} x2={320} y2={108} />
-        <Arrow x1={320} y1={68} x2={320} y2={108} />
-        <Arrow x1={520} y1={68} x2={320} y2={108} />
-        <Box x={200} y={108} w={240} h={48} label="FastAPI" sub="/api/v1 · /api/v2" strong />
-        <Arrow x1={320} y1={156} x2={320} y2={188} />
-        <Box x={160} y={188} w={320} h={48} label="Use cases & services" strong />
-        <Arrow x1={320} y1={236} x2={320} y2={268} />
-        <Box x={200} y={268} w={240} h={44} label="Repositories" />
-        <Arrow x1={320} y1={312} x2={320} y2={344} />
-        <Box x={220} y={344} w={200} h={44} label="MySQL" strong />
-        <Box x={24} y={188} w={110} h={40} label="Redis" sub="cache · OTP" />
-        <Box x={506} y={188} w={110} h={40} label="Paymob" sub="payments" />
-        <Box x={506} y={268} w={110} h={40} label="FCM" sub="push" />
-        <Arrow x1={134} y1={208} x2={160} y2={208} />
-        <Arrow x1={480} y1={208} x2={506} y2={208} />
-        <Arrow x1={400} y1={210} x2={506} y2={288} />
-      </svg>
-    </DiagramFrame>
-  );
-}
-
 export function BookingWorkflowDiagram({ caption }: DiagramProps) {
   const steps = ['Search', 'Seat map', 'Hold', 'Validate', 'Book', 'Pay'];
   return (
     <DiagramFrame caption={caption}>
-      <svg viewBox="0 0 720 120" className="mx-auto min-w-[320px] max-w-full" role="img" aria-label={caption}>
+      <svg viewBox="0 0 720 120" className="mx-auto min-w-[600px] max-w-full" role="img" aria-label={caption}>
         <ArrowDefs />
         {steps.map((label, i) => {
           const x = 16 + i * 116;
@@ -124,7 +94,7 @@ export function BookingWorkflowDiagram({ caption }: DiagramProps) {
             </g>
           );
         })}
-        <text x={360} y={22} textAnchor="middle" fill={c.textMuted} fontSize={10}>
+        <text x={360} y={22} textAnchor="middle" fill={c.textMuted} fontSize={12}>
           Server validation & row locks at Validate / Book
         </text>
       </svg>
@@ -135,7 +105,7 @@ export function BookingWorkflowDiagram({ caption }: DiagramProps) {
 export function PaymentWorkflowDiagram({ caption }: DiagramProps) {
   return (
     <DiagramFrame caption={caption}>
-      <svg viewBox="0 0 640 140" className="mx-auto min-w-[320px] max-w-full" role="img" aria-label={caption}>
+      <svg viewBox="0 0 640 140" className="mx-auto min-w-[600px] max-w-full" role="img" aria-label={caption}>
         <ArrowDefs />
         <Box x={20} y={44} w={100} h={52} label="Checkout" sub="quote" />
         <Box x={140} y={44} w={100} h={52} label="Paymob" sub="SDK / hosted" strong />
@@ -153,7 +123,7 @@ export function PaymentWorkflowDiagram({ caption }: DiagramProps) {
           strokeWidth={1}
           strokeDasharray="4 3"
         />
-        <text x={320} y={118} textAnchor="middle" fill={c.textMuted} fontSize={9}>
+        <text x={320} y={118} textAnchor="middle" fill={c.textMuted} fontSize={11}>
           async fallback path
         </text>
       </svg>
@@ -164,7 +134,7 @@ export function PaymentWorkflowDiagram({ caption }: DiagramProps) {
 export function ClientApiDiagram({ caption }: DiagramProps) {
   return (
     <DiagramFrame caption={caption}>
-      <svg viewBox="0 0 520 280" className="mx-auto min-w-[280px] max-w-full" role="img" aria-label={caption}>
+      <svg viewBox="0 0 520 312" className="mx-auto w-full min-w-[440px] max-w-[520px]" role="img" aria-label={caption}>
         <ArrowDefs />
         <Box x={180} y={16} w={160} h={40} label="UI / Screens" />
         <Arrow x1={260} y1={56} x2={260} y2={76} />
@@ -173,8 +143,8 @@ export function ClientApiDiagram({ caption }: DiagramProps) {
         <Box x={160} y={136} w={200} h={40} label="Repository" strong />
         <Arrow x1={260} y1={176} x2={260} y2={196} />
         <Box x={150} y={196} w={220} h={44} label="HTTP + JWT" sub="Dio / Secure client" />
-        <Arrow x1={260} y1={240} x2={260} y2={228} />
-        <Box x={140} y={232} w={240} h={44} label="FastAPI endpoints" strong />
+        <Arrow x1={260} y1={240} x2={260} y2={260} />
+        <Box x={140} y={260} w={240} h={44} label="FastAPI endpoints" strong />
       </svg>
     </DiagramFrame>
   );
@@ -190,7 +160,7 @@ export function DataModelDiagram({ caption }: DiagramProps) {
   ];
   return (
     <DiagramFrame caption={caption}>
-      <svg viewBox="0 0 620 100" className="mx-auto min-w-[320px] max-w-full" role="img" aria-label={caption}>
+      <svg viewBox="0 0 640 148" className="mx-auto min-w-[600px] max-w-full" role="img" aria-label={caption}>
         <ArrowDefs />
         {entities.map((e, i) => (
           <g key={e.label}>
@@ -200,8 +170,8 @@ export function DataModelDiagram({ caption }: DiagramProps) {
             ) : null}
           </g>
         ))}
-        <Box x={240} y={82} w={88} h={36} label="Customer" />
-        <Arrow x1={444} y1={72} x2={284} y2={90} />
+        <Box x={400} y={104} w={88} h={36} label="Customer" />
+        <Arrow x1={444} y1={104} x2={444} y2={72} />
       </svg>
     </DiagramFrame>
   );
@@ -210,25 +180,18 @@ export function DataModelDiagram({ caption }: DiagramProps) {
 export function CaseStudyDiagram({
   id,
   caption,
-  dir,
 }: {
-  id: CaseStudyDiagramId;
+  id: Exclude<CaseStudyDiagramId, 'architecture'>;
   caption: string;
-  dir: 'ltr' | 'rtl';
 }) {
-  void dir;
   switch (id) {
-    case 'architecture':
-      return <ArchitectureDiagram caption={caption} dir={dir} />;
     case 'booking':
-      return <BookingWorkflowDiagram caption={caption} dir={dir} />;
+      return <BookingWorkflowDiagram caption={caption} />;
     case 'payment':
-      return <PaymentWorkflowDiagram caption={caption} dir={dir} />;
+      return <PaymentWorkflowDiagram caption={caption} />;
     case 'client-api':
-      return <ClientApiDiagram caption={caption} dir={dir} />;
+      return <ClientApiDiagram caption={caption} />;
     case 'data-model':
-      return <DataModelDiagram caption={caption} dir={dir} />;
-    default:
-      return null;
+      return <DataModelDiagram caption={caption} />;
   }
 }

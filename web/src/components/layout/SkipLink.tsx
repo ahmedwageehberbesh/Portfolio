@@ -7,7 +7,14 @@ export function SkipLink() {
   return (
     <a
       href="#main"
-      className="fixed start-4 top-4 z-[100] -translate-y-20 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white focus:translate-y-0 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white"
+      onClick={(event) => {
+        // The hash is the router, so "#main" would leave an open case study.
+        event.preventDefault();
+        const main = document.getElementById('main');
+        main?.focus({ preventScroll: true });
+        main?.scrollIntoView();
+      }}
+      className="fixed start-4 top-4 z-[100] -translate-y-24 rounded-md bg-seat px-4 py-2 text-sm font-semibold text-ink focus:translate-y-0"
     >
       {labels[locale]}
     </a>

@@ -1,39 +1,28 @@
-import type { CaseStudyNavSection } from '../../content/case-studies/types';
+import { caseStudyPath, type CaseStudyId, type CaseStudyNavSection } from '../../content/case-studies';
 
 export function CaseStudyToc({
+  id,
   sections,
   title,
 }: {
+  id: CaseStudyId;
   sections: CaseStudyNavSection[];
   title: string;
 }) {
   return (
-    <>
-      <nav
-        aria-label={title}
-        className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto pb-2 lg:hidden"
-      >
-        {sections.map((s) => (
-          <a
-            key={s.id}
-            href={`#${s.id}`}
-            className="shrink-0 rounded-full border border-border bg-bg-card px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            {s.label}
-          </a>
-        ))}
-      </nav>
     <nav
       aria-label={title}
-      className="sticky top-36 hidden max-h-[calc(100vh-10rem)] overflow-y-auto lg:block lg:w-52 lg:shrink-0"
+      className="sticky top-16 z-10 -mx-4 border-b border-border bg-bg-primary px-4 sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:w-52 lg:shrink-0 lg:self-start lg:border-0 lg:px-0"
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{title}</p>
-      <ul className="mt-3 space-y-1 border-s border-border ps-3 text-sm">
+      <p className="hidden font-semibold lg:block">{title}</p>
+      <ul className="scrollbar-none flex gap-5 overflow-x-auto text-sm lg:mt-2 lg:flex-col lg:gap-0">
         {sections.map((s) => (
-          <li key={s.id}>
+          <li key={s.id} className="shrink-0">
             <a
-              href={`#${s.id}`}
-              className="block py-1 text-text-secondary transition-colors hover:text-accent"
+              href={caseStudyPath(id, s.id)}
+              // The hash does not change when the same link is used twice.
+              onClick={() => document.getElementById(s.id)?.scrollIntoView()}
+              className="block py-3 text-text-secondary underline-offset-4 hover:text-text-primary hover:underline lg:py-1.5"
             >
               {s.label}
             </a>
@@ -41,6 +30,5 @@ export function CaseStudyToc({
         ))}
       </ul>
     </nav>
-    </>
   );
 }

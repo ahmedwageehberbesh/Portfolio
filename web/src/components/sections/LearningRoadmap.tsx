@@ -1,66 +1,81 @@
+import { Check, ChevronDown } from 'lucide-react';
+
 import { roadmapPhases } from '../../content';
 import type { TopicStatus } from '../../content/types';
 import { useLanguage } from '../../context/LanguageContext';
 import { Section } from '../layout/Section';
 import { SectionHeading } from '../ui/SectionHeading';
-import { Reveal } from '../ui/Reveal';
-
-const statusClass: Record<TopicStatus, string> = {
-  exploring: 'roadmap-status-exploring',
-  learning: 'roadmap-status-learning',
-  completed: 'roadmap-status-completed',
-};
 
 export function LearningRoadmap() {
   const { copy } = useLanguage();
-  const statuses: TopicStatus[] = ['exploring', 'learning', 'completed'];
 
   return (
-    <Section id="learning" className="border-t border-border bg-bg-muted" ariaLabel={copy.learning.title}>
+    <Section id="learning" ariaLabel={copy.learning.title}>
       <SectionHeading title={copy.learning.title} subtitle={copy.learning.description} />
-
-      <Reveal className="mb-8 flex flex-wrap gap-2">
-        {statuses.map((status) => (
-          <span
-            key={status}
-            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${statusClass[status]}`}
-          >
-            {copy.learning.statusLegend[status]}
-          </span>
-        ))}
-      </Reveal>
-
-      <ol className="flex flex-col gap-8">
-        {roadmapPhases.map((phase, phaseIndex) => {
+      <ol>
+        {roadmapPhases.map((phase, index) => {
           const phaseCopy = copy.learning.phases[phase.id];
+          const done = phase.topics.filter((t) => t.status === 'completed').length;
+          const started = phase.topics.some((t) => t.status !== 'exploring');
+          const last = index === roadmapPhases.length - 1;
           return (
-            <Reveal key={phase.id} delay={phaseIndex * 0.05}>
-              <li className="rounded-xl border border-border bg-bg-card p-5 md:p-6">
-                <h3 className="font-display text-lg font-semibold text-text-primary">
-                  {phaseCopy.title}
-                </h3>
-                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            <li key={phase.id} className="relative flex gap-4 sm:gap-6">
+              {last ? null : (
+                <span
+                  className={`absolute bottom-0 start-[1.1875rem] top-10 w-1 ${started ? 'bg-seat' : 'bg-border'}`}
+                  aria-hidden
+                />
+              )}
+              <span
+                className={`relative flex size-10.5 shrink-0 items-center justify-center rounded-full border-4 text-sm font-bold ${started ? 'border-seat bg-seat text-ink' : 'border-border'}`}
+                aria-hidden
+              >
+                {index + 1}
+              </span>
+              <details open={started} className="group mb-6 min-w-0 flex-1">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+                  <div className="flex flex-wrap items-baseline gap-x-4">
+                    <h3 className="text-lg font-semibold">{phaseCopy.title}</h3>
+                    <span className="text-sm text-text-secondary">
+                    {copy.learning.completedCount
+                      .replace('{done}', String(done))
+                      .replace('{total}', String(phase.topics.length))}
+                    </span>
+                  </div>
+                  <ChevronDown className="ms-auto size-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <ul className="grid gap-x-10 pb-4 pt-2 sm:grid-cols-2">
                   {phase.topics.map((topic) => (
                     <li
                       key={topic.id}
-                      className="flex items-center justify-between gap-2 rounded-lg bg-bg-muted px-3 py-2"
+                      className="flex items-center justify-between gap-4 border-b border-border py-2.5"
                     >
-                      <span className="text-sm text-text-primary">
-                        {phaseCopy.topics[topic.id]}
-                      </span>
-                      <span
-                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${statusClass[topic.status]}`}
-                      >
-                        {copy.learning.statusLegend[topic.status]}
-                      </span>
+                      <span>{phaseCopy.topics[topic.id]}</span>
+                      <TopicState status={topic.status} label={copy.learning.statusLegend[topic.status]} />
                     </li>
                   ))}
                 </ul>
-              </li>
-            </Reveal>
+              </details>
+            </li>
           );
         })}
       </ol>
     </Section>
+  );
+}
+
+function TopicState({ status, label }: { status: TopicStatus; label: string }) {
+  if (status === 'learning') {
+    return (
+      <span className="shrink-0 rounded bg-seat px-2 py-0.5 text-sm font-semibold text-ink">{label}</span>
+    );
+  }
+  return (
+    <span
+      className={`flex shrink-0 items-center gap-1.5 text-sm ${status === 'completed' ? 'font-medium text-go' : 'text-text-secondary'}`}
+    >
+      {status === 'completed' ? <Check className="size-4" aria-hidden /> : null}
+      {label}
+    </span>
   );
 }

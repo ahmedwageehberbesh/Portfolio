@@ -3,25 +3,25 @@ import { getCaseStudy, type CaseStudyId } from '../../content/case-studies';
 import type { CaseStudyWorkflow } from '../../content/case-studies/types';
 import type { PortfolioCopy } from '../../content/types';
 import { useLanguage } from '../../context/LanguageContext';
-import { Reveal } from '../ui/Reveal';
 import { CaseStudyCard } from './CaseStudyCard';
 import { CaseStudySectionHeading } from './CaseStudySectionHeading';
 import { CaseStudyToc } from './CaseStudyToc';
 import { ChallengeCard } from './ChallengeCard';
+import { ArchitectureExplorer } from './diagrams/ArchitectureExplorer';
 import { CaseStudyDiagram } from './diagrams/CaseStudyDiagrams';
 import { ProjectHero } from './ProjectHero';
 
 export function ProjectCaseStudy({ id }: { id: CaseStudyId }) {
-  const { locale, copy, dir } = useLanguage();
+  const { locale, copy } = useLanguage();
   const ui = copy.caseStudy;
   const data = getCaseStudy(id, locale);
 
   return (
-    <div className="px-4 pb-24 pt-28 md:px-8 md:pt-32 lg:px-12">
-      <div className="mx-auto max-w-6xl">
+    <div className="px-4 pb-24 pt-8 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1150px]">
         <a
           href="#projects"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-accent"
+          className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
         >
           <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
           {ui.backToProjects}
@@ -29,22 +29,22 @@ export function ProjectCaseStudy({ id }: { id: CaseStudyId }) {
 
         <ProjectHero hero={data.hero} />
 
-        <div className="mt-12 flex flex-col gap-16 lg:mt-16 lg:flex-row lg:gap-12">
-          <CaseStudyToc sections={data.nav} title={ui.tableOfContents} />
+        <div className="mt-8 flex flex-col gap-12 lg:mt-16 lg:flex-row lg:gap-14">
+          <CaseStudyToc id={id} sections={data.nav} title={ui.tableOfContents} />
 
-          <main className="min-w-0 flex-1 space-y-16 lg:space-y-20">
+          <div className="min-w-0 flex-1 space-y-20 lg:space-y-28">
             <OverviewSection data={data} />
             <ProblemSection data={data} />
             <SolutionSection data={data} ui={ui} />
             <ContributionsSection data={data} />
-            <ArchitectureSection data={data} ui={ui} dir={dir} />
-            <WorkflowsSection data={data} ui={ui} dir={dir} />
+            <ArchitectureSection data={data} ui={ui} />
+            <WorkflowsSection data={data} ui={ui} />
             <DecisionsSection data={data} ui={ui} />
             <ChallengesSection data={data} />
             <TechnologySection data={data} />
             <ImpactSection data={data} />
             <ConfidentialitySection data={data} />
-          </main>
+          </div>
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@ function OverviewSection({ data }: { data: ReturnType<typeof getCaseStudy> }) {
           {p}
         </p>
       ))}
-      <ul className="grid gap-4 sm:grid-cols-3">
+      <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
         {data.overview.audiences.map((a) => (
           <li key={a.label}>
             <CaseStudyCard className="h-full">
@@ -82,10 +82,10 @@ function ProblemSection({ data }: { data: ReturnType<typeof getCaseStudy> }) {
         title={data.businessProblem.title}
         subtitle={data.businessProblem.intro}
       />
-      <div className="space-y-4">
+      <div className="space-y-8">
         {data.businessProblem.areas.map((area) => (
           <CaseStudyCard key={area.title}>
-            <h3 className="font-display text-lg font-semibold text-text-primary">{area.title}</h3>
+            <h3 className="text-lg font-semibold text-text-primary">{area.title}</h3>
             {area.paragraphs.map((p) => (
               <p key={p} className="mt-2 text-sm leading-relaxed text-text-secondary">
                 {p}
@@ -113,13 +113,13 @@ function SolutionSection({
         title={data.proposedSolution.title}
         subtitle={data.proposedSolution.intro}
       />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
         {data.proposedSolution.capabilities.map((cap) => (
           <CaseStudyCard key={cap.id}>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="font-display text-base font-semibold text-text-primary">{cap.title}</h3>
+              <h3 className="text-base font-semibold text-text-primary">{cap.title}</h3>
               {cap.status ? (
-                <span className="rounded-full bg-bg-muted px-2 py-0.5 text-[10px] font-medium text-text-secondary">
+                <span className="rounded-full bg-bg-muted px-2 py-0.5 text-xs font-medium text-text-secondary">
                   {ui.capabilityStatus[cap.status]}
                 </span>
               ) : null}
@@ -153,11 +153,11 @@ function ContributionsSection({ data }: { data: ReturnType<typeof getCaseStudy> 
         title={data.contributions.title}
         subtitle={data.contributions.intro}
       />
-      <p className="text-sm italic text-text-secondary/90">{data.contributions.scopeNote}</p>
-      <div className="space-y-4">
+      <p className="text-sm text-text-secondary">{data.contributions.scopeNote}</p>
+      <div className="space-y-8">
         {data.contributions.areas.map((area) => (
           <CaseStudyCard key={area.id}>
-            <h3 className="font-display text-lg font-semibold text-text-primary">{area.title}</h3>
+            <h3 className="text-lg font-semibold text-text-primary">{area.title}</h3>
             {area.paragraphs.map((p) => (
               <p key={p} className="mt-2 text-sm leading-relaxed text-text-secondary">
                 {p}
@@ -178,11 +178,9 @@ function ContributionsSection({ data }: { data: ReturnType<typeof getCaseStudy> 
 function ArchitectureSection({
   data,
   ui,
-  dir,
 }: {
   data: ReturnType<typeof getCaseStudy>;
   ui: PortfolioCopy['caseStudy'];
-  dir: 'ltr' | 'rtl';
 }) {
   return (
     <section className="space-y-6">
@@ -191,17 +189,7 @@ function ArchitectureSection({
         title={data.architecture.title}
         subtitle={data.architecture.intro}
       />
-      <Reveal>
-        <CaseStudyDiagram id="architecture" caption={data.diagramCaptions.architecture} dir={dir} />
-      </Reveal>
-      <div className="grid gap-4 md:grid-cols-2">
-        {data.architecture.layers.map((layer) => (
-          <CaseStudyCard key={layer.name}>
-            <h3 className="text-sm font-semibold text-accent">{layer.name}</h3>
-            <p className="mt-2 text-sm text-text-secondary">{layer.responsibility}</p>
-          </CaseStudyCard>
-        ))}
-      </div>
+      <ArchitectureExplorer data={data} />
       <CaseStudyCard>
         <h3 className="text-sm font-semibold text-text-primary">{ui.architectureRequestFlow}</h3>
         <ol className="mt-3 list-decimal space-y-2 ps-5 text-sm text-text-secondary">
@@ -212,12 +200,8 @@ function ArchitectureSection({
         <p className="mt-4 text-sm leading-relaxed text-text-secondary">{data.architecture.separation}</p>
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">{data.architecture.integrations}</p>
       </CaseStudyCard>
-      <Reveal>
-        <CaseStudyDiagram id="client-api" caption={data.diagramCaptions['client-api']} dir={dir} />
-      </Reveal>
-      <Reveal>
-        <CaseStudyDiagram id="data-model" caption={data.diagramCaptions['data-model']} dir={dir} />
-      </Reveal>
+        <CaseStudyDiagram id="client-api" caption={data.diagramCaptions['client-api']} />
+        <CaseStudyDiagram id="data-model" caption={data.diagramCaptions['data-model']} />
     </section>
   );
 }
@@ -225,25 +209,19 @@ function ArchitectureSection({
 function WorkflowsSection({
   data,
   ui,
-  dir,
 }: {
   data: ReturnType<typeof getCaseStudy>;
   ui: PortfolioCopy['caseStudy'];
-  dir: 'ltr' | 'rtl';
 }) {
   return (
     <section className="space-y-6">
       <CaseStudySectionHeading id="workflows" title={data.workflows.title} subtitle={data.workflows.intro} />
-      <Reveal>
-        <CaseStudyDiagram id="booking" caption={data.diagramCaptions.booking} dir={dir} />
-      </Reveal>
-      <Reveal>
-        <CaseStudyDiagram id="payment" caption={data.diagramCaptions.payment} dir={dir} />
-      </Reveal>
+        <CaseStudyDiagram id="booking" caption={data.diagramCaptions.booking} />
+        <CaseStudyDiagram id="payment" caption={data.diagramCaptions.payment} />
       <div className="space-y-6">
         {data.workflows.items.map((wf) => (
           <CaseStudyCard key={wf.id}>
-            <h3 className="font-display text-lg font-semibold text-text-primary">{wf.title}</h3>
+            <h3 className="text-lg font-semibold text-text-primary">{wf.title}</h3>
             <WorkflowDetails wf={wf} ui={ui} />
           </CaseStudyCard>
         ))}
@@ -308,10 +286,10 @@ function DecisionsSection({
   return (
     <section className="space-y-6">
       <CaseStudySectionHeading id="decisions" title={data.decisions.title} subtitle={data.decisions.intro} />
-      <div className="space-y-4">
+      <div className="space-y-8">
         {data.decisions.items.map((d) => (
           <CaseStudyCard key={d.id}>
-            <h3 className="font-display text-lg font-semibold text-accent">{d.technology}</h3>
+            <h3 className="text-lg font-semibold text-accent">{d.technology}</h3>
             <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
               <DecisionField label={dl.problem} text={d.problem} />
               <DecisionField label={dl.rationale} text={d.rationale} />
@@ -351,11 +329,9 @@ function ChallengesSection({ data }: { data: ReturnType<typeof getCaseStudy> }) 
         title={data.challenges.title}
         subtitle={data.challenges.intro}
       />
-      <div className="grid gap-4 lg:grid-cols-2">
-        {data.challenges.items.map((ch, i) => (
-          <Reveal key={ch.id} delay={i * 0.05}>
-            <ChallengeCard item={ch} labels={data.challenges.labels} />
-          </Reveal>
+      <div className="grid gap-x-10 gap-y-10 lg:grid-cols-2">
+        {data.challenges.items.map((ch) => (
+            <ChallengeCard key={ch.id} item={ch} labels={data.challenges.labels} />
         ))}
       </div>
     </section>
@@ -368,14 +344,14 @@ function TechnologySection({ data }: { data: ReturnType<typeof getCaseStudy> }) 
       <CaseStudySectionHeading id="technology" title={data.technology.title} subtitle={data.technology.intro} />
       {data.technology.categories.map((cat) => (
         <div key={cat.id}>
-          <h3 className="font-display text-lg font-semibold text-text-primary">{cat.title}</h3>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          <h3 className="text-lg font-semibold text-text-primary">{cat.title}</h3>
+          <ul className="mt-3 grid gap-x-10 gap-y-5 sm:grid-cols-2">
             {cat.items.map((tech) => (
               <li key={tech.name}>
-                <CaseStudyCard className="h-full py-4">
+                <CaseStudyCard className="h-full">
                   <p className="font-semibold text-accent">{tech.name}</p>
                   <p className="mt-1 text-sm text-text-secondary">{tech.role}</p>
-                  <p className="mt-1 text-xs text-text-secondary/80">{tech.component}</p>
+                  <p className="mt-1 text-xs text-text-secondary">{tech.component}</p>
                 </CaseStudyCard>
               </li>
             ))}
@@ -406,9 +382,9 @@ function ImpactSection({ data }: { data: ReturnType<typeof getCaseStudy> }) {
 
 function ConfidentialitySection({ data }: { data: ReturnType<typeof getCaseStudy> }) {
   return (
-    <section id="confidentiality">
-      <CaseStudyCard className="border-border bg-bg-muted/60">
-        <h2 className="font-display text-lg font-semibold text-text-primary">{data.confidentiality.title}</h2>
+    <section id="confidentiality" className="scroll-mt-32 lg:scroll-mt-24">
+      <CaseStudyCard>
+        <h2 className="text-lg font-semibold text-text-primary">{data.confidentiality.title}</h2>
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">{data.confidentiality.body}</p>
       </CaseStudyCard>
     </section>

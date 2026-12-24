@@ -163,7 +163,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
   contributions: {
     title: 'مساهماتي الهندسية',
     intro:
-      'توليتُ الهندسة عبر الجوال والخلفية وطبقة البيانات لهذا النظام الإنتاجي. الأقسام التالية تصف ما نُفّذ والمفاهيم وراءه—not قائمة واجبات عامة.',
+      'توليتُ الهندسة عبر الجوال والخلفية وطبقة البيانات لهذا النظام الإنتاجي. الأقسام التالية تصف ما نُفّذ والمفاهيم وراءه، وليس قائمة واجبات عامة.',
     scopeNote:
       'تحسينات مستمرة (وحدات إضافية في تطبيق العميل، تحليلات أوسع) تُبنى على نفس البنية؛ هذه الدراسة تركز على المسارات الأساسية المنشورة.',
     areas: [
@@ -184,7 +184,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
         id: 'database',
         title: 'هندسة قواعد البيانات',
         paragraphs: [
-          'نمذجة علائقية للرحلات والمقاعد والحجوزات والعملاء والمدفوعات وتعيين السائقين—with سلامة داخل المعاملات وليس في الواجهة فقط.',
+          'نمذجة علائقية للرحلات والمقاعد والحجوزات والعملاء والمدفوعات وتعيين السائقين مع سلامة داخل المعاملات وليس في الواجهة فقط.',
         ],
         points: [
           'علاقات تعكس التشغيل: رحلة تملك مقاعد؛ حجوزات تربط رحلة وعميل؛ مدفوعات تربط مجموعات حجز.',
@@ -237,7 +237,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
   architecture: {
     title: 'بنية النظام',
     intro:
-      'المخطط رؤية مفاهيمية لاتصال العملاء والـ APIs والمنطق والبيانات والخدمات الخارجية—not خريطة شبكة إنتاج حرفية.',
+      'المخطط رؤية مفاهيمية لاتصال العملاء والـ APIs والمنطق والبيانات والخدمات الخارجية، وليس خريطة شبكة إنتاج حرفية.',
     diagramCaption: 'رؤية مكونات عالية المستوى (مفاهيمية)',
     layers: [
       {
@@ -269,7 +269,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
       'الاستجابة تُحوَّل لنماذج في التطبيق وتحدّث حالة Cubit.',
     ],
     separation:
-      'قواعد الأعمال في use cases وdomain services—not في الـ widgets ولا مكررة بلا ضبط في كل endpoint. Repositories على الجوال تخفي تفاصيل HTTP.',
+      'قواعد الأعمال في use cases وdomain services، لا في الـ widgets ولا مكررة بلا ضبط في كل endpoint. Repositories على الجوال تخفي تفاصيل HTTP.',
     integrations:
       'Redis يسرّع القراءات المتكررة ويدعم OTP قصير العمر؛ Paymob يؤكد الدفع غير متزامناً؛ FCM للإشعارات التشغيلية عند التفعيل. Docker Compose يغلّف API مع Redis لبيئات متسقة.',
   },
@@ -392,7 +392,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
         rationale: 'Cache مع إبطال مستهدف؛ OTP بـ TTL بدلاً من إثقال MySQL.',
         alternatives: 'Cache داخل العملية فقط—أبسط لكن غير مشترك بين العمال.',
         tradeoffs: 'مكوّن إضافي؛ النظام يعمل بدونه بحمل أعلى على قاعدة البيانات.',
-        role: 'طبقة cache وOTP—not تخزين حجز أساسي.',
+        role: 'طبقة cache وOTP، وليس تخزين حجز أساسي.',
       },
       {
         id: 'docker',
@@ -401,7 +401,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
         rationale: 'Compose يعرّف التبعيات دون نشر عناوين داخلية علناً.',
         alternatives: 'تثبيت يدوي على كل آلة.',
         tradeoffs: 'عبء حاويات مقابل تقليل اختلاف البيئات.',
-        role: 'تغليف الخلفية وRedis—not بديل لإدارة أسرار الإنتاج.',
+        role: 'تغليف الخلفية وRedis، وليس بديل لإدارة أسرار الإنتاج.',
       },
       {
         id: 'repo-pattern',
@@ -434,7 +434,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
         investigation: 'تتبع معالج webhook، انتقالات idempotent، استعلامات مدفوعات مفتوحة، وتفاعل انتهاء hold.',
         approach: 'التحقق من HMAC، حفظ أحداث تدقيق، عامل reconcile دوري، مواءمة hold مع نوافذ انتظار البوابة.',
         result: 'تقارب الحالات دون تعديل يدوي للقاعدة في التشغيل الطبيعي؛ حالات معلقة قابلة لإعادة المحاولة.',
-        lessons: 'الدفع آلة حالات مشتركة بين المزود والـ API والتطبيقات—not استجابة HTTP واحدة.',
+        lessons: 'الدفع آلة حالات مشتركة بين المزود والـ API والتطبيقات، وليس استجابة HTTP واحدة.',
       },
       {
         id: 'seat-availability',
@@ -454,7 +454,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
         investigation: 'مسار PDF لكشف الركاب من الإدارة وcache آمن في تطبيق السائق.',
         approach: 'توليد PDF قابل للمشاركة من استعلامات رحلة موثوقة؛ cache لحمولات رحلة حديثة حيث آمِن.',
         result: 'قناة معلومات احتياطية معتمدة دون نشر تصديرات خام في هذه المحفظة.',
-        lessons: 'صمّم مسارات قراءة بديلة للبيانات التشغيلية الحرجة—not مسار سعيد فقط.',
+        lessons: 'صمّم مسارات قراءة بديلة للبيانات التشغيلية الحرجة، وليس مسار سعيد فقط.',
       },
       {
         id: 'api-integration',
@@ -470,7 +470,7 @@ export const afifiTravelCaseStudyAr: CaseStudyCopy = {
   },
   technology: {
     title: 'حزمة التقنيات',
-    intro: 'كل عنصر يعبّر عن مسؤولية مكوّن—not نسبة إتقان.',
+    intro: 'كل عنصر يعبّر عن مسؤولية مكوّن، وليس نسبة إتقان.',
     categories: [
       {
         id: 'mobile',

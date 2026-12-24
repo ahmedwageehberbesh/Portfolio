@@ -2,41 +2,52 @@
 
 @theme {
   --color-bg-primary: var(--bg-primary);
-  --color-bg-secondary: var(--bg-muted);
+  --color-bg-muted: var(--bg-muted);
   --color-bg-card: var(--bg-card);
   --color-border: var(--border-color);
-  --color-accent: var(--accent);
-  --color-accent-light: var(--accent-soft);
   --color-text-primary: var(--text);
   --color-text-secondary: var(--text-muted);
-  --font-display: 'Outfit', system-ui, sans-serif;
-  --font-body: 'Source Sans 3', system-ui, sans-serif;
-  --font-arabic: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* Links and emphasis. Seat yellow is a fill only: it is not readable as text on paper. */
+  --color-accent: var(--accent);
+  --color-seat: #ffc629;
+  --color-seat-strong: #f0b400;
+  --color-ink: #1b1f4b;
+  --color-ink-soft: #c9cdf0;
+  --color-go: var(--go);
+  --color-stop: var(--stop);
+  --font-sans: 'Alexandria', system-ui, sans-serif;
 }
 
 :root,
-[data-theme='dark'] {
-  color-scheme: dark;
-  --bg-primary: #09090b;
-  --bg-muted: #111113;
-  --bg-card: #111113;
-  --border-color: rgb(255 255 255 / 0.1);
-  --accent: #2563eb;
-  --accent-soft: #60a5fa;
-  --text: #fafafa;
-  --text-muted: #a1a1aa;
-}
-
 [data-theme='light'] {
   color-scheme: light;
-  --bg-primary: #ffffff;
-  --bg-muted: #f4f4f5;
+  --bg-primary: #eef0f8;
+  --bg-muted: #dfe3f3;
   --bg-card: #ffffff;
-  --border-color: rgb(9 9 11 / 0.1);
-  --accent: #2563eb;
-  --accent-soft: #1d4ed8;
-  --text: #09090b;
-  --text-muted: #52525b;
+  --border-color: rgb(27 31 75 / 0.18);
+  --accent: #3b3fae;
+  --go: #0b7a5b;
+  --stop: #b83a3a;
+  --text: #1b1f4b;
+  --text-muted: #4c517b;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #14173a;
+  --bg-muted: #232860;
+  --bg-card: #1c2050;
+  --border-color: rgb(225 228 255 / 0.2);
+  --accent: #c3c8ff;
+  --go: #5bd6ae;
+  --stop: #ffa297;
+  --text: #f1f2fc;
+  --text-muted: #b9bde0;
+}
+
+/* Arabic needs room for dots and descenders. Unlayered so it beats the text size utilities. */
+[dir='rtl'] :is(h1, h2, h3) {
+  line-height: 1.45;
 }
 
 @layer base {
@@ -44,37 +55,51 @@
     scroll-behavior: smooth;
   }
 
+  body {
+    @apply bg-bg-primary font-sans text-text-primary antialiased;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background: #ffc629;
+    color: #1b1f4b;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
-  }
 
-  body {
-    @apply bg-bg-primary text-text-primary antialiased;
-    font-family: var(--font-body);
-  }
-
-  [dir='rtl'] body {
-    font-family: var(--font-arabic);
-  }
-
-  ::selection {
-    @apply bg-accent/25 text-text-primary;
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: var(--font-display);
-  }
-
-  [dir='rtl'] .font-display {
-    font-family: var(--font-arabic);
-  }
-
   .scrollbar-none {
-    -ms-overflow-style: none;
     scrollbar-width: none;
   }
 
@@ -82,29 +107,18 @@
     display: none;
   }
 
-  .roadmap-status-exploring {
-    background: var(--bg-muted);
-    color: var(--text-muted);
-    box-shadow: inset 0 0 0 1px var(--border-color);
+  .ticket-issue {
+    animation: ticket-issue 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
+}
 
-  .roadmap-status-learning {
-    background: rgb(245 158 11 / 0.22);
-    color: #b45309;
-    box-shadow: inset 0 0 0 1px rgb(245 158 11 / 0.4);
+@keyframes ticket-issue {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-12px);
   }
-
-  .roadmap-status-completed {
-    background: rgb(16 185 129 / 0.22);
-    color: #047857;
-    box-shadow: inset 0 0 0 1px rgb(16 185 129 / 0.4);
-  }
-
-  [data-theme='dark'] .roadmap-status-learning {
-    color: #fcd34d;
-  }
-
-  [data-theme='dark'] .roadmap-status-completed {
-    color: #6ee7b7;
+  to {
+    clip-path: inset(0);
+    transform: none;
   }
 }

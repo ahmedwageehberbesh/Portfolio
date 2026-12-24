@@ -17,16 +17,22 @@ export function getCaseStudy(id: CaseStudyId, locale: Locale): CaseStudyCopy {
   return bundles[id][locale];
 }
 
-export function parseCaseStudyRoute(hash: string): CaseStudyId | null {
-  const normalized = hash.replace(/^#/, '').replace(/^\//, '');
-  const match = /^projects\/([a-z0-9-]+)$/.exec(normalized);
-  if (!match) return null;
-  const id = match[1] as CaseStudyId;
-  return CASE_STUDY_IDS.includes(id) ? id : null;
+export interface CaseStudyRoute {
+  id: CaseStudyId;
+  section: string | null;
 }
 
-export function caseStudyPath(id: CaseStudyId): string {
-  return `#/projects/${id}`;
+/** Reads `#/projects/<id>` and `#/projects/<id>/<section>`. */
+export function parseCaseStudyRoute(hash: string): CaseStudyRoute | null {
+  const normalized = hash.replace(/^#/, '').replace(/^\//, '');
+  const match = /^projects\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/.exec(normalized);
+  if (!match) return null;
+  const id = match[1] as CaseStudyId;
+  return CASE_STUDY_IDS.includes(id) ? { id, section: match[2] ?? null } : null;
+}
+
+export function caseStudyPath(id: CaseStudyId, section?: string): string {
+  return `#/projects/${id}${section ? `/${section}` : ''}`;
 }
 
 export type * from './types';

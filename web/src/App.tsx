@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { ProjectCaseStudy } from './components/case-study/ProjectCaseStudy';
 import { Footer } from './components/layout/Footer';
@@ -11,34 +11,59 @@ import { Hero } from './components/sections/Hero';
 import { LearningRoadmap } from './components/sections/LearningRoadmap';
 import { Projects } from './components/sections/Projects';
 import { Skills } from './components/sections/Skills';
+import { getCaseStudy } from './content/case-studies';
+import { useLanguage } from './context/LanguageContext';
 import { useCaseStudyRoute } from './hooks/useCaseStudyRoute';
 
 export default function App() {
-  const caseStudyId = useCaseStudyRoute();
+  const route = useCaseStudyRoute();
+  const { locale, copy } = useLanguage();
+  const id = route?.id ?? null;
+  const section = route?.section ?? null;
+  const previousId = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
-    if (caseStudyId) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [caseStudyId]);
+    document.title = id
+      ? `${getCaseStudy(id, locale).hero.title} | ${copy.footer.name}`
+      : copy.meta.title;
+  }, [id, locale, copy]);
+
+  useEffect(() => {
+    const firstLoad = previousId.current === undefined;
+    const pageChanged = previousId.current !== id;
+    previousId.current = id;
+
+    // Moving between home sections is ordinary anchor scrolling; the browser handles it.
+    if (!pageChanged && !section) return;
+
+    // The target did not exist when the browser handled the hash, so scroll now that it does.
+    const targetId = id ? section : window.location.hash.slice(1);
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (target) target.scrollIntoView({ behavior: pageChanged ? 'instant' : undefined });
+    else if (!firstLoad) window.scrollTo({ top: 0, behavior: 'instant' });
+
+    if (pageChanged && !firstLoad) document.getElementById('main')?.focus({ preventScroll: true });
+  }, [id, section]);
 
   return (
     <>
       <SkipLink />
-      <Navbar />
-      {caseStudyId ? (
-        <main id="main">
-          <ProjectCaseStudy id={caseStudyId} />
-        </main>
-      ) : (
-        <main id="main">
-          <Hero />
-          <About />
-          <Skills />
-          <LearningRoadmap />
-          <Projects />
-          <Education />
-          <Contact />
-        </main>
-      )}
+      <Navbar onHome={!id} />
+      <main id="main" tabIndex={-1}>
+        {id ? (
+          <ProjectCaseStudy id={id} />
+        ) : (
+          <>
+            <Hero />
+            <Projects />
+            <Skills />
+            <About />
+            <Education />
+            <LearningRoadmap />
+            <Contact />
+          </>
+        )}
+      </main>
       <Footer />
     </>
   );
