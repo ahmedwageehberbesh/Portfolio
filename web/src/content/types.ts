@@ -83,6 +83,8 @@ export interface PortfolioCopy {
     githubLabel: string;
     liveDemoLabel: string;
     exploreCaseStudy: string;
+    benefitsTitle: string;
+    benefitsLink: string;
     highlightStatus: Record<HighlightStatus, string>;
     items: Record<string, ProjectCopy>;
   };
@@ -98,6 +100,11 @@ export interface PortfolioCopy {
       components: string;
       outcome: string;
       failures: string;
+    };
+    benefitLabels: {
+      problem: string;
+      solution: string;
+      benefit: string;
     };
     solutionLabels: {
       purpose: string;

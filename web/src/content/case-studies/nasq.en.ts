@@ -5,6 +5,7 @@ export const nasqCaseStudyEn: CaseStudyCopy = {
     { id: 'overview', label: 'Overview' },
     { id: 'problem', label: 'Business problem' },
     { id: 'solution', label: 'Solution' },
+    { id: 'benefits', label: 'Company benefits' },
     { id: 'contributions', label: 'My contributions' },
     { id: 'architecture', label: 'Architecture' },
     { id: 'workflows', label: 'Workflows' },
@@ -144,6 +145,48 @@ export const nasqCaseStudyEn: CaseStudyCopy = {
         value: 'The payment ledger already has a place for gateway payments.',
         components: 'Not built yet.',
         status: 'planned',
+      },
+    ],
+  },
+  benefits: {
+    title: 'What a company gains',
+    intro:
+      'The daily problems of a transport company, how NASQ is built to handle each one, and what the company gets from it.',
+    items: [
+      {
+        problem: 'Building its own system takes too much time and money',
+        solution: 'A company registers on a shared platform and gets its own separate space.',
+        benefit: 'It can start without building software or running its own servers.',
+      },
+      {
+        problem: 'Nobody knows who changed a booking or took the money',
+        solution: 'Each change and payment is recorded with the person who made it.',
+        benefit: 'Mistakes and disputes can be traced to a clear history.',
+      },
+      {
+        problem: 'The office and the driver work from different lists',
+        solution: 'The driver’s passenger list updates while the trip is open.',
+        benefit: 'A late booking or cancellation reaches the driver without a phone call.',
+      },
+      {
+        problem: 'Every employee can see and change everything',
+        solution: 'The company creates roles and chooses what each one may do, such as refunds or price changes.',
+        benefit: 'Staff get the access their job needs, and sensitive actions stay with trusted people.',
+      },
+      {
+        problem: 'Changing a trip means booking again',
+        solution: 'Staff can transfer, swap, partly cancel or restore a booking in a few steps.',
+        benefit: 'Passengers are served faster, and their payment stays with the booking.',
+      },
+      {
+        problem: 'Prices differ between staff and sales channels',
+        solution: 'The system takes the price from the company’s own list, by route, vehicle, seat class and channel.',
+        benefit: 'Everyone sells at the agreed price, and old tickets keep the price they were sold at.',
+      },
+      {
+        problem: 'Weekly schedules are entered by hand',
+        solution: 'Trips are generated from weekly templates.',
+        benefit: 'Planning takes less work, and a trip is less likely to be forgotten.',
       },
     ],
   },

@@ -46,6 +46,13 @@ export interface CaseStudyCapability {
   status?: 'implemented' | 'in-progress' | 'planned';
 }
 
+/** A daily problem of the company, what the system does about it, and what the company gets. */
+export interface CaseStudyBenefit {
+  problem: string;
+  solution: string;
+  benefit: string;
+}
+
 export interface CaseStudyContributionArea {
   id: string;
   title: string;
@@ -120,6 +127,12 @@ export interface CaseStudyCopy {
     title: string;
     intro: string;
     capabilities: CaseStudyCapability[];
+  };
+  benefits: {
+    title: string;
+    intro: string;
+    /** Most important first: the project card on the home page shows the first three. */
+    items: CaseStudyBenefit[];
   };
   contributions: {
     title: string;

@@ -127,6 +127,8 @@ export const ar = {
     githubLabel: 'GitHub',
     liveDemoLabel: 'عرض مباشر',
     exploreCaseStudy: 'اقرأ دراسة الحالة',
+    benefitsTitle: 'مشكلات يحلها للشركة',
+    benefitsLink: 'كل المشكلات والفوائد',
     highlightStatus: {
       implemented: 'مُنفَّذ',
       'in-progress': 'قيد التنفيذ',
@@ -247,6 +249,11 @@ export const ar = {
       components: 'مكوّنات النظام',
       outcome: 'النتيجة',
       failures: 'معالجة الفشل',
+    },
+    benefitLabels: {
+      problem: 'المشكلة',
+      solution: 'ما يفعله النظام',
+      benefit: 'فائدة الشركة',
     },
     solutionLabels: {
       purpose: 'الغرض',

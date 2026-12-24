@@ -35,7 +35,7 @@ function LeadProject({
 }) {
   const { copy, locale } = useLanguage();
   const item = copy.projects.items[project.id];
-  const { audiences } = getCaseStudy(caseStudyId, locale).overview;
+  const { overview, benefits } = getCaseStudy(caseStudyId, locale);
 
   return (
     <article id={`project-${project.id}`} className="scroll-mt-24 overflow-hidden rounded-2xl bg-bg-card">
@@ -60,13 +60,31 @@ function LeadProject({
         </div>
 
         <ul className="flex flex-col justify-center divide-y divide-border bg-bg-muted px-6 sm:px-10">
-          {audiences.map((audience) => (
+          {overview.audiences.map((audience) => (
             <li key={audience.label} className="py-7">
               <h4 className="text-lg font-semibold">{audience.label}</h4>
               <p className="mt-1 text-text-secondary">{audience.detail}</p>
             </li>
           ))}
         </ul>
+      </div>
+
+      <div className="border-t border-border p-6 sm:p-10">
+        <h4 className="text-lg font-semibold">{copy.projects.benefitsTitle}</h4>
+        <ul className="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-3">
+          {benefits.items.slice(0, 3).map((item) => (
+            <li key={item.problem} className="border-t-4 border-seat pt-4">
+              <h5 className="font-semibold">{item.problem}</h5>
+              <p className="mt-1.5 text-text-secondary">{item.benefit}</p>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={caseStudyPath(caseStudyId, 'benefits')}
+          className="mt-6 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
+        >
+          {copy.projects.benefitsLink}
+        </a>
       </div>
     </article>
   );

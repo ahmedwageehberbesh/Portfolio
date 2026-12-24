@@ -32,6 +32,8 @@ A project without a case study shows its `highlights`. A project with one gets t
 
 Mark unfinished features as `in-progress` or `planned`.
 
+In `benefits`, put the most important problems first. The project card on the home page shows the first three. Only use numbers you can prove.
+
 ## Update a skill
 
 ```ts

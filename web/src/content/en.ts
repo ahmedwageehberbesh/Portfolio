@@ -127,6 +127,8 @@ export const en = {
     githubLabel: 'GitHub',
     liveDemoLabel: 'Live demo',
     exploreCaseStudy: 'Read the case study',
+    benefitsTitle: 'Problems it solves for a company',
+    benefitsLink: 'See all problems and benefits',
     highlightStatus: {
       implemented: 'Implemented',
       'in-progress': 'In progress',
@@ -247,6 +249,11 @@ export const en = {
       components: 'System components',
       outcome: 'Outcome',
       failures: 'Failure handling',
+    },
+    benefitLabels: {
+      problem: 'Problem',
+      solution: 'What the system does',
+      benefit: 'Benefit for the company',
     },
     solutionLabels: {
       purpose: 'Purpose',

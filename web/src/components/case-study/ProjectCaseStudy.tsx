@@ -36,6 +36,7 @@ export function ProjectCaseStudy({ id }: { id: CaseStudyId }) {
             <OverviewSection data={data} />
             <ProblemSection data={data} />
             <SolutionSection data={data} ui={ui} />
+            <BenefitsSection data={data} ui={ui} />
             <ContributionsSection data={data} />
             <ArchitectureSection id={id} data={data} ui={ui} />
             <WorkflowsSection id={id} data={data} ui={ui} />
@@ -142,6 +143,48 @@ function SolutionField({ label, value }: { label: string; value: string }) {
       <dt className="font-medium text-text-primary">{label}</dt>
       <dd>{value}</dd>
     </div>
+  );
+}
+
+function BenefitsSection({
+  data,
+  ui,
+}: {
+  data: ReturnType<typeof getCaseStudy>;
+  ui: PortfolioCopy['caseStudy'];
+}) {
+  const labels = ui.benefitLabels;
+  // Wide screens show the labels once, as column headings. Small screens repeat them in each item.
+  const label = 'text-sm font-medium text-text-secondary md:sr-only';
+  return (
+    <section>
+      <CaseStudySectionHeading id="benefits" title={data.benefits.title} subtitle={data.benefits.intro} />
+      <div className="hidden grid-cols-3 gap-x-8 pb-3 text-sm font-medium text-text-secondary md:grid" aria-hidden>
+        <span>{labels.problem}</span>
+        <span>{labels.solution}</span>
+        <span>{labels.benefit}</span>
+      </div>
+      <ul>
+        {data.benefits.items.map((item) => (
+          <li key={item.problem} className="border-t-2 border-border py-5">
+            <dl className="grid gap-x-8 gap-y-3 md:grid-cols-3">
+              <div>
+                <dt className={label}>{labels.problem}</dt>
+                <dd className="font-semibold">{item.problem}</dd>
+              </div>
+              <div>
+                <dt className={label}>{labels.solution}</dt>
+                <dd className="text-text-secondary">{item.solution}</dd>
+              </div>
+              <div>
+                <dt className={label}>{labels.benefit}</dt>
+                <dd className="border-s-4 border-seat ps-3">{item.benefit}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
