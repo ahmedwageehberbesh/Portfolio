@@ -21,14 +21,14 @@ export const roadmapPhases: RoadmapPhase[] = [
       { id: 'methods-classes', status: 'completed' },
       { id: 'oop', status: 'completed' },
       { id: 'oop-pillars', status: 'completed' },
-      { id: 'interfaces-generics', status: 'learning' },
+      { id: 'interfaces-generics', status: 'completed' },
     ],
   },
   {
     id: 'phase-02',
     phaseNumber: '02',
     topics: [
-      { id: 'collections-linq', status: 'exploring' },
+      { id: 'collections-linq', status: 'learning' },
       { id: 'exception-handling', status: 'exploring' },
       { id: 'delegates-events', status: 'exploring' },
       { id: 'async', status: 'exploring' },

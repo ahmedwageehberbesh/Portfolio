@@ -5,6 +5,7 @@ export const afifiTravelCaseStudyEn: CaseStudyCopy = {
     { id: 'overview', label: 'Overview' },
     { id: 'problem', label: 'Business problem' },
     { id: 'solution', label: 'Solution' },
+    { id: 'benefits', label: 'Company benefits' },
     { id: 'contributions', label: 'My contributions' },
     { id: 'architecture', label: 'Architecture' },
     { id: 'workflows', label: 'Workflows' },
@@ -159,6 +160,43 @@ export const afifiTravelCaseStudyEn: CaseStudyCopy = {
       },
     ],
   },
+  benefits: {
+    title: 'What the company gains',
+    intro:
+      'The daily problems of an intercity bus company, how Afifi Travel handles each one, and what the company gets from it.',
+    items: [
+      {
+        problem: 'The same seat is sold twice',
+        solution: 'Every booking is checked on the server, and a seat is held while the customer pays.',
+        benefit: 'Fewer conflicts at the bus door, and one trusted answer about which seats are free.',
+      },
+      {
+        problem: 'Customers can only book by phone',
+        solution: 'Customers search trips, choose seats, book and pay in their own app.',
+        benefit: 'The company can take bookings at any hour, and staff have fewer calls to answer.',
+      },
+      {
+        problem: 'Payments are hard to follow',
+        solution: 'Online payments and cash collected on the road are linked to the booking.',
+        benefit: 'Staff can see who has paid and who still owes, for every trip.',
+      },
+      {
+        problem: 'Trip details are spread over calls, papers and messages',
+        solution: 'Trips, seats, passengers and payments are kept in one system for all staff.',
+        benefit: 'Less repeated entry, and everyone works from the same information.',
+      },
+      {
+        problem: 'Drivers travel with old passenger lists',
+        solution: 'Drivers see their passengers in an app and board them by QR code. Staff can also share a PDF list.',
+        benefit: 'Boarding follows the current bookings, and there is a backup if the app is not available.',
+      },
+      {
+        problem: 'Unpaid bookings block seats',
+        solution: 'A hold ends by itself when payment does not arrive in time.',
+        benefit: 'Seats return to sale without anyone having to follow up.',
+      },
+    ],
+  },
   contributions: {
     title: 'My engineering contributions',
     intro:
@@ -237,30 +275,58 @@ export const afifiTravelCaseStudyEn: CaseStudyCopy = {
     title: 'System architecture',
     intro:
       'The diagram is a conceptual view of how clients, APIs, domain logic, data, and external services connect. It is not a literal production network map.',
-    diagramCaption: 'High-level component view (conceptual)',
-    layers: [
-      {
-        name: 'Client applications',
-        responsibility:
-          'Flutter apps for customers, drivers, and operations—UI state, navigation, and API clients only.',
+    parts: {
+      customer: {
+        label: 'Customer app',
+        detail:
+          'Search trips, hold seats, pay online, and manage bookings from a dedicated mobile app.',
       },
-      {
-        name: 'API layer',
-        responsibility: 'FastAPI routes, auth dependencies, request/response mapping—no embedded SQL.',
+      driver: {
+        label: 'Driver app',
+        detail:
+          'View assigned trips, passenger lists, boarding (including QR), collections, and trip status updates.',
       },
-      {
-        name: 'Application / use cases',
-        responsibility: 'Orchestrate bookings, payments, trips, and notifications; enforce business rules.',
+      admin: {
+        label: 'Admin app',
+        detail:
+          'Configure trips and routes, manage bookings and customers, run manifest reports (including PDF), and monitor operational data.',
       },
-      {
-        name: 'Data access',
-        responsibility: 'Repositories and services executing SQLAlchemy queries and domain helpers.',
+      api: {
+        label: 'FastAPI',
+        detail:
+          'FastAPI routes, auth dependencies, request/response mapping—no embedded SQL.',
       },
-      {
-        name: 'MySQL',
-        responsibility: 'System of record for trips, bookings, customers, payments, and operational history.',
+      usecases: {
+        label: 'Use cases and services',
+        detail:
+          'Orchestrate bookings, payments, trips, and notifications; enforce business rules.',
       },
-    ],
+      repositories: {
+        label: 'Repositories',
+        detail:
+          'Repositories and services executing SQLAlchemy queries and domain helpers.',
+      },
+      mysql: {
+        label: 'MySQL',
+        detail:
+          'System of record for trips, bookings, customers, payments, and operational history.',
+      },
+      redis: {
+        label: 'Redis',
+        detail:
+          'Speeds up repeated trip reads and holds short-lived OTP codes. Bookings are never stored here.',
+      },
+      paymob: {
+        label: 'Paymob',
+        detail:
+          'Takes card and wallet payments, then confirms them later through a signed webhook to the API.',
+      },
+      fcm: {
+        label: 'FCM push',
+        detail:
+          'Delivers push notifications to the mobile apps.',
+      },
+    },
     requestFlow: [
       'Mobile UI dispatches an action to a Cubit, which calls a repository.',
       'Repository issues an HTTP request with the stored access token.',
@@ -546,7 +612,6 @@ export const afifiTravelCaseStudyEn: CaseStudyCopy = {
     body: 'This case study showcases my engineering contributions to Afifi Travel. Certain internal implementation details and proprietary information have intentionally been omitted to respect data privacy and company confidentiality.',
   },
   diagramCaptions: {
-    architecture: 'Conceptual system architecture',
     booking: 'Passenger booking workflow (simplified)',
     payment: 'Paymob payment notification flow',
     'client-api': 'Mobile client to backend communication',

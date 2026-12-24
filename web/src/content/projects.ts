@@ -21,8 +21,9 @@ export const projects: ProjectData[] = [
   },
   {
     id: 'nasq',
-    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Redis'],
+    technologies: ['Flutter', 'Dart', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker'],
     github: '',
     live: '',
+    caseStudyId: 'nasq',
   },
 ];

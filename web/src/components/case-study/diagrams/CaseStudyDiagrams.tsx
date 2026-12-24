@@ -177,11 +177,73 @@ export function DataModelDiagram({ caption }: DiagramProps) {
   );
 }
 
+interface Step {
+  label: string;
+  sub?: string;
+  strong?: boolean;
+}
+
+/** A row of boxes joined by arrows, for flows that go one way. */
+function StepsDiagram({ caption, steps }: DiagramProps & { steps: Step[] }) {
+  const box = 108;
+  const pitch = 128;
+  const width = steps.length * pitch + 12;
+  return (
+    <DiagramFrame caption={caption}>
+      <svg viewBox={`0 0 ${width} 84`} className="mx-auto min-w-[600px] max-w-full" role="img" aria-label={caption}>
+        <ArrowDefs />
+        {steps.map((step, i) => {
+          const x = 16 + i * pitch;
+          return (
+            <g key={step.label}>
+              <Box x={x} y={14} w={box} h={56} {...step} />
+              {i < steps.length - 1 ? <Arrow x1={x + box} y1={42} x2={x + pitch} y2={42} /> : null}
+            </g>
+          );
+        })}
+      </svg>
+    </DiagramFrame>
+  );
+}
+
+const stepDiagrams = {
+  'company-request': [
+    { label: 'Request' },
+    { label: 'Token', sub: 'who is asking' },
+    { label: 'Company', sub: 'active session', strong: true },
+    { label: 'Role', sub: 'permission' },
+    { label: 'Own schema', sub: 'company data', strong: true },
+  ],
+  'company-data': [
+    { label: 'Company' },
+    { label: 'Branch' },
+    { label: 'Route', sub: 'with stops' },
+    { label: 'Trip', sub: 'seats, vehicle', strong: true },
+    { label: 'Booking', sub: 'customer', strong: true },
+    { label: 'Ticket', sub: 'one seat' },
+  ],
+  'seat-claim': [
+    { label: 'Lock trip' },
+    { label: 'Check rules' },
+    { label: 'Lock seat', sub: 'or next free', strong: true },
+    { label: 'Save', sub: 'booking, tickets' },
+    { label: 'Commit', sub: 'all or nothing', strong: true },
+  ],
+  'trip-day': [
+    { label: 'Template' },
+    { label: 'Trips', sub: 'generated' },
+    { label: 'Bookings' },
+    { label: 'Driver', sub: 'live list', strong: true },
+    { label: 'Payments', sub: 'recorded' },
+    { label: 'Summary', sub: 'daily' },
+  ],
+} satisfies Partial<Record<CaseStudyDiagramId, Step[]>>;
+
 export function CaseStudyDiagram({
   id,
   caption,
 }: {
-  id: Exclude<CaseStudyDiagramId, 'architecture'>;
+  id: CaseStudyDiagramId;
   caption: string;
 }) {
   switch (id) {
@@ -193,5 +255,7 @@ export function CaseStudyDiagram({
       return <ClientApiDiagram caption={caption} />;
     case 'data-model':
       return <DataModelDiagram caption={caption} />;
+    default:
+      return <StepsDiagram caption={caption} steps={stepDiagrams[id]} />;
   }
 }

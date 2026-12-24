@@ -24,7 +24,7 @@ export const atsCv = {
   skills: [
     ['Languages', 'Dart, Python, SQL'],
     ['Mobile', 'Flutter, Bloc (Cubit), Dio, Firebase Cloud Messaging, REST API integration'],
-    ['Backend', 'FastAPI, REST APIs, Pydantic, SQLAlchemy, JWT authentication, webhooks'],
+    ['Backend', 'FastAPI, REST APIs, WebSocket, Pydantic, SQLAlchemy, JWT authentication, webhooks'],
     ['Databases', 'MySQL, PostgreSQL, Redis, database design'],
     ['Tools', 'Docker, Docker Compose, Git, GitHub'],
     ['Practices', 'Object-Oriented Programming (OOP), Clean Architecture, MVVM, Repository Pattern'],
@@ -49,12 +49,13 @@ export const atsCv = {
   projects: [
     {
       title: 'NASQ',
-      detail: 'Multi-tenant SaaS booking platform',
+      detail: 'Multi-tenant SaaS booking platform for transport companies',
       dates: 'November 2026 - Present',
-      technologies: 'Python, FastAPI, PostgreSQL, Redis',
+      technologies: 'Flutter, Dart, Python, FastAPI, PostgreSQL, Redis, Docker',
       bullets: [
-        'Building a multi-tenant backend that serves multiple booking businesses from shared infrastructure.',
-        'Working on tenant and branch management, reservations, authentication and the PostgreSQL data model.',
+        'Building a multi-tenant FastAPI backend with a separate PostgreSQL schema and encryption key per company.',
+        'Implemented seat booking, transfers, role-based permissions and a payment ledger, with row-level locking.',
+        'Developing Flutter apps for company admins and drivers, with a live passenger list over WebSocket.',
       ],
     },
   ] as CvEntry[],

@@ -1,10 +1,10 @@
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, MessageCircle } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 
 import { profile } from '../../content';
 import { useLanguage } from '../../context/LanguageContext';
 import { Section } from '../layout/Section';
-import { Button } from '../ui/Button';
+import { Button, ButtonLink } from '../ui/Button';
 import { SectionHeading } from '../ui/SectionHeading';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'mailto' | 'error';
@@ -99,6 +99,18 @@ export function Contact() {
             </a>
             <CopyEmail />
           </div>
+          {profile.whatsapp ? (
+            <ButtonLink
+              href={`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(copy.contact.whatsappText)}`}
+              variant="secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6"
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              {copy.contact.whatsapp}
+            </ButtonLink>
+          ) : null}
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium text-accent">
             <a className="underline underline-offset-4" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn

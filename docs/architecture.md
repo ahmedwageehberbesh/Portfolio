@@ -30,7 +30,7 @@ GitHub Pages serves static files only, so pages live in the URL hash:
 | URL | Shows |
 |---|---|
 | `#projects` | A section of the home page |
-| `#/projects/afifi-travel` | The case study |
+| `#/projects/afifi-travel`, `#/projects/nasq` | A case study |
 | `#/projects/afifi-travel/architecture` | A section of the case study |
 
 `parseCaseStudyRoute()` reads these and `caseStudyPath()` builds them, both in `content/case-studies/index.ts`. A plain `#architecture` link inside a case study would leave the case study, so always use `caseStudyPath()`.
@@ -65,4 +65,6 @@ stateDiagram-v2
 
 ## Architecture diagram
 
-`case-study/diagrams/ArchitectureExplorer.tsx` draws the diagram from two lists, `nodes` and `edges`. To add a part, add it to both lists, to `ArchitectureNodeId` in `content/types.ts`, and to the texts in both languages.
+`case-study/diagrams/ArchitectureExplorer.tsx` draws the diagram from `architectureMaps` in `content/case-studies/diagrams.ts`, which lists the parts and their connections. The label and description of each part are in `architecture.parts` of the case study, in both languages, under the same id.
+
+`caseStudyDiagrams` in the same file chooses the smaller diagrams each case study shows.

@@ -1,11 +1,14 @@
 import type { Locale } from '../types';
 
 export type CaseStudyDiagramId =
-  | 'architecture'
   | 'booking'
   | 'payment'
   | 'client-api'
-  | 'data-model';
+  | 'data-model'
+  | 'company-request'
+  | 'company-data'
+  | 'seat-claim'
+  | 'trip-day';
 
 export interface CaseStudyNavSection {
   id: string;
@@ -43,6 +46,13 @@ export interface CaseStudyCapability {
   status?: 'implemented' | 'in-progress' | 'planned';
 }
 
+/** A daily problem of the company, what the system does about it, and what the company gets. */
+export interface CaseStudyBenefit {
+  problem: string;
+  solution: string;
+  benefit: string;
+}
+
 export interface CaseStudyContributionArea {
   id: string;
   title: string;
@@ -50,9 +60,9 @@ export interface CaseStudyContributionArea {
   points: string[];
 }
 
-export interface CaseStudyArchitectureLayer {
-  name: string;
-  responsibility: string;
+export interface CaseStudyArchitecturePart {
+  label: string;
+  detail: string;
 }
 
 export interface CaseStudyWorkflowStep {
@@ -85,11 +95,11 @@ export interface CaseStudyChallenge {
   id: string;
   title: string;
   challenge: string;
-  context: string;
-  investigation: string;
+  context?: string;
+  investigation?: string;
   approach: string;
   result: string;
-  lessons: string;
+  lessons?: string;
 }
 
 export interface CaseStudyTechItem {
@@ -118,6 +128,12 @@ export interface CaseStudyCopy {
     intro: string;
     capabilities: CaseStudyCapability[];
   };
+  benefits: {
+    title: string;
+    intro: string;
+    /** Most important first: the project card on the home page shows the first three. */
+    items: CaseStudyBenefit[];
+  };
   contributions: {
     title: string;
     intro: string;
@@ -127,8 +143,8 @@ export interface CaseStudyCopy {
   architecture: {
     title: string;
     intro: string;
-    diagramCaption: string;
-    layers: CaseStudyArchitectureLayer[];
+    /** Keys match the node ids in `architectureMaps` (diagrams.ts). */
+    parts: Record<string, CaseStudyArchitecturePart>;
     requestFlow: string[];
     separation: string;
     integrations: string;
@@ -170,7 +186,7 @@ export interface CaseStudyCopy {
     title: string;
     body: string;
   };
-  diagramCaptions: Record<CaseStudyDiagramId, string>;
+  diagramCaptions: Partial<Record<CaseStudyDiagramId, string>>;
 }
 
 export interface CaseStudyBundle {
