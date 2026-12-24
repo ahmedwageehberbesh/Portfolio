@@ -51,7 +51,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    const themeColor = theme === 'dark' ? '#09090b' : '#ffffff';
+    const themeColor = theme === 'dark' ? '#14173a' : '#eef0f8';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
   }, [theme]);
 

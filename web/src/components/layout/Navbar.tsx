@@ -1,110 +1,114 @@
-import {
-  BookOpen,
-  FolderKanban,
-  GraduationCap,
-  Home,
-  Languages,
-  Layers,
-  Mail,
-  Moon,
-  Sun,
-  UserRound,
-  type LucideIcon,
-} from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import { profile } from '../../content';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 
-const iconBtn =
-  'inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-text-secondary transition-colors hover:bg-bg-muted hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+const control =
+  'inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-bg-muted';
 
-const navIcons: Record<string, LucideIcon> = {
-  hero: Home,
-  about: UserRound,
-  skills: Layers,
-  learning: BookOpen,
-  projects: FolderKanban,
-  education: GraduationCap,
-  contact: Mail,
-};
-
-export function Navbar() {
-  const { copy, locale, toggleLocale } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
+/** Id of the home section currently under the header, or null on other pages. */
+function useCurrentSection(ids: string[], enabled: boolean) {
+  const [current, setCurrent] = useState<string | null>(null);
+  const key = ids.join();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    if (!enabled) {
+      setCurrent(null);
+      return;
+    }
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      const reached = key
+        .split(',')
+        .filter((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line);
+      setCurrent(atEnd ? key.split(',').at(-1)! : (reached.at(-1) ?? null));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [key, enabled]);
+
+  return current;
+}
+
+export function Navbar({ onHome }: { onHome: boolean }) {
+  const { copy, locale, toggleLocale } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const current = useCurrentSection(
+    copy.nav.map((item) => item.id),
+    onHome,
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      document.getElementById('menu-toggle')?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-border bg-bg-primary/95 backdrop-blur-md transition-shadow ${scrolled ? 'shadow-sm' : ''}`}
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
-        <div className="flex items-center justify-center gap-2 py-3 sm:gap-3">
-          <a
-            href="#hero"
-            className="font-display text-base font-semibold tracking-tight text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {profile.name.split(' ')[0]}
-          </a>
-
-          <div className="flex shrink-0 items-center gap-1.5 border-s border-border ps-2 sm:ps-3">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className={iconBtn}
-              aria-label={
-                theme === 'dark' ? copy.theme.switchToLight : copy.theme.switchToDark
-              }
-            >
-              {theme === 'dark' ? (
-                <Sun className="size-4" aria-hidden />
-              ) : (
-                <Moon className="size-4" aria-hidden />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={toggleLocale}
-              className={`${iconBtn} w-auto gap-1.5 px-3 text-xs font-medium`}
-              aria-label={`${copy.language.switchTo}: ${locale === 'en' ? copy.language.ar : copy.language.en}`}
-            >
-              <Languages className="size-3.5 shrink-0" aria-hidden />
-              <span>{locale === 'en' ? copy.language.ar : copy.language.en}</span>
-            </button>
-          </div>
-        </div>
+    <header className="sticky top-0 z-50 border-b border-border bg-bg-primary px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1150px] items-center gap-1">
+        <a href="#hero" className="me-auto text-lg font-bold">
+          {copy.footer.name}
+        </a>
 
         <nav
-          className="scrollbar-none flex items-center justify-center gap-1 overflow-x-auto border-t border-border py-2.5 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-3"
-          aria-label="Primary"
+          id="primary-nav"
+          aria-label={copy.navLabels.primary}
+          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col border-b border-border bg-bg-primary px-4 py-3 sm:px-6 md:static md:me-3 md:flex md:flex-row md:border-0 md:p-0`}
         >
-          {copy.nav.map((item) => {
-            const Icon = navIcons[item.id] ?? Home;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-transparent px-2.5 py-2 text-sm font-medium text-text-secondary transition-colors hover:border-border hover:bg-bg-muted hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <span
-                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-bg-muted text-accent"
-                  aria-hidden
-                >
-                  <Icon className="size-4" strokeWidth={2} />
-                </span>
-                <span className="whitespace-nowrap">{item.label}</span>
-              </a>
-            );
-          })}
+          {copy.nav.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={() => setOpen(false)}
+              aria-current={current === item.id ? 'location' : undefined}
+              className="px-3 py-3 text-base font-medium text-text-secondary underline-offset-8 transition-colors hover:text-text-primary aria-[current]:text-text-primary aria-[current]:underline aria-[current]:decoration-seat aria-[current]:decoration-4 md:py-2 md:text-sm"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
+
+        <button
+          type="button"
+          onClick={toggleLocale}
+          className={`${control} px-3`}
+          lang={locale === 'en' ? 'ar' : 'en'}
+        >
+          {locale === 'en' ? copy.language.ar : copy.language.en}
+        </button>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className={control}
+          aria-label={theme === 'dark' ? copy.theme.switchToLight : copy.theme.switchToDark}
+        >
+          {theme === 'dark' ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
+        </button>
+        <button
+          id="menu-toggle"
+          type="button"
+          onClick={() => setOpen(!open)}
+          className={`${control} md:hidden`}
+          aria-expanded={open}
+          aria-controls="primary-nav"
+          aria-label={open ? copy.navLabels.closeMenu : copy.navLabels.openMenu}
+        >
+          {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+        </button>
       </div>
     </header>
   );

@@ -7,14 +7,10 @@ interface SectionProps {
   ariaLabel?: string;
 }
 
-export function Section({ id, className = '', children, ariaLabel }: SectionProps) {
+export function Section({ id, className = 'py-16 md:py-24', children, ariaLabel }: SectionProps) {
   return (
-    <section
-      id={id}
-      aria-label={ariaLabel}
-      className={`scroll-mt-40 px-4 py-16 md:scroll-mt-44 md:px-8 md:py-24 lg:px-12 ${className}`}
-    >
-      <div className="mx-auto max-w-6xl">{children}</div>
+    <section id={id} aria-label={ariaLabel} className={`scroll-mt-16 px-4 sm:px-6 lg:px-10 ${className}`}>
+      <div className="mx-auto max-w-[1150px]">{children}</div>
     </section>
   );
 }

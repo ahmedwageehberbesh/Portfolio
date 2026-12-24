@@ -2,8 +2,8 @@
 export const diagramColors = {
   fill: 'var(--bg-muted)',
   stroke: 'var(--accent)',
-  strokeSoft: 'var(--accent-soft)',
+  strokeSoft: 'var(--text-muted)',
   text: 'var(--text)',
   textMuted: 'var(--text-muted)',
-  arrow: 'var(--accent-soft)',
+  arrow: 'var(--text-muted)',
 };

@@ -1,54 +1,74 @@
-/** English ATS résumé content — source for generated PDF (public/cv/Ahmed-Wageeh-CV.pdf) */
+/**
+ * English CV content, the source for public/cv/Ahmed-Wageeh-CV.pdf.
+ *
+ * Written for applicant tracking systems (ATS): plain wording, common section
+ * names, and each technology spelled the way job adverts spell it. Keep it to
+ * one page, and only list what the projects or certificates support.
+ */
+interface CvEntry {
+  title: string;
+  /** Printed under the title, for example what the company or product does. */
+  detail: string;
+  /** For example 'March 2025 - Present'. */
+  dates: string;
+  technologies: string;
+  bullets: string[];
+}
+
 export const atsCv = {
   fileName: 'Ahmed-Wageeh-CV.pdf',
+  /** Public: anyone can download this CV. Leave empty to print no number. */
+  phone: '+20 112 516 4538',
   summary:
-    'Software Engineer focused on Flutter mobile applications and Python/FastAPI backend services. Experienced building booking and reservation systems with REST APIs, authentication, database design, and Docker. Currently strengthening software engineering fundamentals through structured learning of the Microsoft .NET ecosystem (in progress, not production specialization).',
+    'Software Engineer who builds mobile applications with Flutter and backend services with Python and FastAPI. Designed and built a production transportation booking platform end to end: three Flutter apps, REST APIs, a MySQL database, authentication and online payments. Communications and Electronics Engineering student, currently learning C# and ASP.NET Core.',
   skills: [
-    'Flutter, Dart, Firebase, State Management, REST API Integration',
-    'Python, FastAPI, RESTful APIs, Authentication and Authorization, Docker',
-    'MySQL, PostgreSQL, SQL, Database Design',
-    'Object-Oriented Programming, MVVM, Repository Pattern, API Design, Git, GitHub',
+    ['Languages', 'Dart, Python, SQL'],
+    ['Mobile', 'Flutter, Bloc (Cubit), Dio, Firebase Cloud Messaging, REST API integration'],
+    ['Backend', 'FastAPI, REST APIs, Pydantic, SQLAlchemy, JWT authentication, webhooks'],
+    ['Databases', 'MySQL, PostgreSQL, Redis, database design'],
+    ['Tools', 'Docker, Docker Compose, Git, GitHub'],
+    ['Practices', 'Object-Oriented Programming (OOP), Clean Architecture, MVVM, Repository Pattern'],
+    ['Currently learning', 'C#, .NET, ASP.NET Core, Entity Framework Core'],
+  ],
+  experience: [
+    {
+      title: 'Software Engineer, Afifi Travel',
+      detail: 'Intercity transportation and booking platform',
+      dates: 'July 2025 - Present',
+      technologies: 'Flutter, Dart, Python, FastAPI, MySQL, Redis, Docker, Paymob',
+      bullets: [
+        'Designed and built three bilingual Flutter applications for customers, drivers and operations staff.',
+        'Developed versioned REST APIs with FastAPI, serving all three applications from one backend.',
+        'Reduced the risk of double booking with timed seat holds, transactions and row-level locking in MySQL.',
+        'Integrated Paymob online payments with signed webhooks and a background worker that reconciles delayed confirmations.',
+        'Implemented JWT authentication with refresh tokens, OTP registration and role-based access control.',
+        'Built QR code boarding for drivers and PDF passenger lists for operations staff.',
+      ],
+    },
+  ] as CvEntry[],
+  projects: [
+    {
+      title: 'NASQ',
+      detail: 'Multi-tenant SaaS booking platform',
+      dates: 'November 2026 - Present',
+      technologies: 'Python, FastAPI, PostgreSQL, Redis',
+      bullets: [
+        'Building a multi-tenant backend that serves multiple booking businesses from shared infrastructure.',
+        'Working on tenant and branch management, reservations, authentication and the PostgreSQL data model.',
+      ],
+    },
+  ] as CvEntry[],
+  education: [
+    {
+      title: "Bachelor's Degree in Communications and Electronics Engineering (in progress)",
+      detail: 'Giza Engineering Institute, Giza, Egypt | October 2023 - Present',
+    },
   ],
   certifications: [
+    'Artificial Intelligence Career Essentials (AICE), ALX Africa | September 2024 - November 2024',
+    'CS50T, Information Technology Institute (ITI) | September 2024 - October 2024',
     'Object-Oriented Programming (OOP) using C++',
-    'ALX AICE (Artificial Intelligence Career Essentials)',
     'Dart Fundamentals',
     'Embedded Systems',
   ],
-  projects: [
-    {
-      name: 'Afifi Travel — Transportation and Booking Platform',
-      line: 'Flutter, Dart, Python, FastAPI, MySQL, Redis, Docker',
-      bullets: [
-        'Flutter mobile applications integrated with backend APIs',
-        'Trip and reservation management, authentication, and payment-related flows',
-        'Backend API and database design supporting operational workflows',
-      ],
-    },
-    {
-      name: 'NASQ — Multi-Tenant SaaS Booking Platform',
-      line: 'Python, FastAPI, PostgreSQL, Redis',
-      bullets: [
-        'Multi-tenant backend architecture for shared booking infrastructure',
-        'Tenant and branch management, reservations, and user authentication',
-        'PostgreSQL data model and SaaS-oriented API design',
-      ],
-    },
-  ],
-  education: [
-    {
-      heading: 'Communications and Electronics Engineering (Bachelor in progress)',
-      meta: 'GEI Alumni, Giza, Egypt | October 2023 – Present',
-    },
-    {
-      heading: 'AICE — Artificial Intelligence Career Essentials',
-      meta: 'ALX Africa | September 2024 – November 2024',
-    },
-    {
-      heading: 'CS50T',
-      meta: 'Information Technology Institute (ITI) | September 2024 – October 2024',
-    },
-  ],
-  learning:
-    'Professional development: Microsoft .NET stack (C#, ASP.NET Core, EF Core) — active learning path; Phase 01 fundamentals through Interfaces and Generics in progress.',
-} as const;
+};

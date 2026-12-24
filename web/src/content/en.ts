@@ -2,28 +2,32 @@ import type { PortfolioCopy } from './types';
 
 export const en = {
   meta: {
-    title: 'Ahmed Wageeh — Software Engineer',
+    title: 'Ahmed Wageeh, Software Engineer',
     description:
       'Software Engineer portfolio showcasing Flutter, backend development, real-world projects, and continuous learning in the .NET ecosystem.',
   },
   nav: [
-    { id: 'hero', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'learning', label: 'Learning' },
     { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'about', label: 'About' },
     { id: 'education', label: 'Education' },
     { id: 'contact', label: 'Contact' },
   ],
+  navLabels: {
+    primary: 'Main',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
   hero: {
-    headline: 'Building Software Solutions Through Code, Creativity, and Engineering.',
+    headline: 'I’m Ahmed Wageeh. I build mobile apps and the systems behind them.',
     description:
-      'I am a Software Engineer passionate about building practical applications, designing reliable backend systems, and creating meaningful digital experiences.',
-    viewProjects: 'View My Projects',
-    downloadCv: 'Download My CV',
+      'Flutter on the phone, FastAPI and SQL on the server. My main project is a booking platform for an intercity bus operator, and you can try its core problem right here: two people wanting the same seat.',
+    viewProjects: 'View projects',
+    downloadCv: 'Download CV',
+    contact: 'Contact me',
   },
   about: {
-    title: 'About Me',
+    title: 'About me',
     paragraphs: [
       'I approach software engineering as a craft of turning real problems into clear, maintainable systems. My work spans mobile clients built with Flutter and backend services that expose well-designed APIs, persist data responsibly, and respect authentication and business rules.',
       'On recent projects I have contributed to trip and reservation flows, customer and tenant management, and the database structures that support them. I care about how features connect across layers—from UI state and API contracts to schema design and deployment.',
@@ -31,32 +35,36 @@ export const en = {
     ],
   },
   skills: {
-    title: 'Technical Skills',
+    title: 'Skills, and where I used them',
     subtitle:
-      'Skills grouped by domain. Labels reflect technologies I work with actively versus those I have applied in project work—without proficiency scores.',
+      'Choose a skill to see which project it comes from and what it did there.',
     familiarity: {
       active: 'Active work',
       practical: 'Practical experience',
     },
+    noEvidence: 'Not tied to a project listed here yet.',
+    notInProject: 'Not used in this project.',
+    readCaseStudy: 'Read the case study',
     categories: {
-      mobile: 'Mobile Development',
-      backend: 'Backend Development',
+      mobile: 'Mobile',
+      backend: 'Backend',
       databases: 'Databases',
-      engineering: 'Software Engineering',
+      engineering: 'Engineering practice',
     },
   },
   learning: {
-    title: 'Currently Exploring the .NET Ecosystem',
+    title: 'Now learning: .NET',
     description:
-      'Continuous learning is an essential part of my journey as a Software Engineer. I am currently strengthening my backend development skills and expanding my knowledge of the Microsoft .NET ecosystem.',
+      'I am strengthening my backend skills by working through the Microsoft .NET stack. This is a learning path, separate from the technologies I use in projects today.',
     statusLegend: {
-      exploring: 'Exploring',
+      exploring: 'Up next',
       learning: 'Learning',
       completed: 'Completed',
     },
+    completedCount: '{done} of {total} completed',
     phases: {
       'phase-01': {
-        title: 'Phase 01 — C# Fundamentals',
+        title: 'C# fundamentals',
         topics: {
           'csharp-syntax': 'C# Syntax',
           'data-types': 'Data Types and Control Flow',
@@ -67,7 +75,7 @@ export const en = {
         },
       },
       'phase-02': {
-        title: 'Phase 02 — Advanced C# & Software Design',
+        title: 'Advanced C# and software design',
         topics: {
           'collections-linq': 'Collections and LINQ',
           'exception-handling': 'Exception Handling',
@@ -78,7 +86,7 @@ export const en = {
         },
       },
       'phase-03': {
-        title: 'Phase 03 — ASP.NET Core',
+        title: 'ASP.NET Core',
         topics: {
           'aspnet-fundamentals': 'ASP.NET Core Fundamentals',
           'dependency-injection': 'Dependency Injection',
@@ -88,7 +96,7 @@ export const en = {
         },
       },
       'phase-04': {
-        title: 'Phase 04 — Data Access',
+        title: 'Data access',
         topics: {
           'ef-core': 'Entity Framework Core',
           'linq-data': 'LINQ',
@@ -98,7 +106,7 @@ export const en = {
         },
       },
       'phase-05': {
-        title: 'Phase 05 — Architecture & Professional Practices',
+        title: 'Architecture and professional practices',
         topics: {
           'clean-architecture': 'Clean Architecture',
           repository: 'Repository Pattern',
@@ -110,17 +118,15 @@ export const en = {
     },
   },
   projects: {
-    title: 'Featured Projects',
+    title: 'Projects',
     subtitle:
-      'Real-world systems I have helped build. Details reflect my contributions; links and media appear when publicly available.',
+      'Two booking systems: one built for a single bus operator, one shared by many businesses.',
     roleLabel: 'Role',
     contributionsLabel: 'Key contributions',
     technologiesLabel: 'Technologies',
     githubLabel: 'GitHub',
     liveDemoLabel: 'Live demo',
-    screenshotPlaceholder: 'Screenshot coming soon',
-    exploreCaseStudy: 'Explore Engineering Case Study',
-    conceptualVisualLabel: 'Conceptual system map',
+    exploreCaseStudy: 'Read the case study',
     highlightStatus: {
       implemented: 'Implemented',
       'in-progress': 'In progress',
@@ -166,12 +172,11 @@ export const en = {
     },
   },
   education: {
-    title: 'Education & Certifications',
-    subtitle: 'Academic background and professional development programs.',
+    title: 'Education and certifications',
     items: {
       'comm-electronics': {
         title: 'Communications & Electronics Engineering',
-        institution: 'GEI Alumni — Giza, Egypt',
+        institution: 'Giza Engineering Institute, Giza, Egypt',
         detail: "Bachelor's degree in progress (October 2023 – present).",
       },
       'alx-aice': {
@@ -188,26 +193,35 @@ export const en = {
   },
   contact: {
     title: 'Contact',
-    headline: 'Have a Project or Opportunity in Mind?',
+    headline: 'Have a project or a role in mind?',
     description:
       "I'm always interested in connecting with developers, exploring opportunities, and working on meaningful software projects.",
     emailLabel: 'Email',
+    copyEmail: 'Copy email address',
+    copied: 'Copied',
+    location: 'Al Qalyubiyah, Egypt',
     form: {
       name: 'Name',
       email: 'Your email',
       message: 'Message',
       send: 'Send message',
       sending: 'Sending…',
-      success: 'Thanks — your message was sent. I will get back to you soon.',
+      success: 'Message sent. I will reply to the email address you gave.',
       successMailto:
-        'Your email app should open with the message ready — tap send there to reach me.',
-      error: 'Something went wrong. Please try again or reach out by email.',
-      setupHint:
-        'To receive messages here, add `web3formsAccessKey` or `email` in src/content/profile.ts.',
+        'Your email app should now be open with the message ready. If nothing opened, copy my email address instead.',
+      error: 'The message was not sent. Your text is still here: try again, or email me directly.',
+      openEmailApp: 'Open in email app',
+      mailtoNote: 'This opens your email app with the message filled in. You send it from there.',
+      errors: {
+        name: 'Enter your name.',
+        email: 'Enter an email address like name@example.com.',
+        message: 'Write a message.',
+      },
     },
   },
   footer: {
-    tagline: 'Software Engineer — building practical systems with care.',
+    name: 'Ahmed Wageeh',
+    tagline: 'The source of this site is on',
   },
   language: {
     en: 'English',
@@ -248,5 +262,62 @@ export const en = {
       role: 'Architectural role',
     },
     architectureRequestFlow: 'Request flow',
+    explorer: {
+      hint: 'Select any part to see what it does and what it talks to.',
+      connects: 'Connects to',
+      nodes: {
+        customer: 'Customer app',
+        driver: 'Driver app',
+        admin: 'Admin app',
+        api: 'FastAPI',
+        usecases: 'Use cases and services',
+        repositories: 'Repositories',
+        mysql: 'MySQL',
+        redis: 'Redis',
+        paymob: 'Paymob',
+        fcm: 'FCM push',
+      },
+      redis: 'Speeds up repeated trip reads and holds short-lived OTP codes. Bookings are never stored here.',
+      paymob: 'Takes card and wallet payments, then confirms them later through a signed webhook to the API.',
+      fcm: 'Delivers push notifications to the mobile apps.',
+    },
+  },
+  booking: {
+    label: 'Seat booking demo',
+    route: 'Cairo to Alexandria',
+    note: 'Simulation with sample data, based on the rules I built for Afifi Travel.',
+    front: 'Front',
+    seat: 'Seat {n}',
+    seatStates: { free: 'free', taken: 'taken', selected: 'selected', held: 'held for you', confirmed: 'booked by you' },
+    legend: { free: 'Free', yours: 'Yours', taken: 'Taken' },
+    titles: {
+      browsing: 'Choose a seat',
+      selected: 'Seat {n} selected',
+      held: 'Seat {n} is held for you',
+      confirmed: 'Seat {n} is booked',
+      conflict: 'Seat {n} was just taken',
+      expired: 'Your hold on seat {n} ended',
+    },
+    actions: {
+      hold: 'Hold this seat',
+      confirm: 'Confirm booking',
+      release: 'Release seat',
+      rival: 'Let someone else take it first',
+      rivalHeld: 'Let someone else try this seat',
+      again: 'Book another seat',
+    },
+    timeLeft: 'Time left',
+    server: 'On the server',
+    explain: {
+      browsing: 'The seat map is only a picture. The server decides who gets a seat.',
+      selected: 'Nothing is reserved yet. Another customer can still get this seat before you.',
+      rivalWaiting: 'Another customer has now taken it. Your map does not know yet. Try to hold the seat.',
+      held: 'The seat row is locked while the hold is written, so only one customer can win. This demo hold is short so you can watch it end.',
+      protected: 'Another customer tried and got 409 Conflict. Your hold protects the seat.',
+      confirmed: 'The booking is saved in one transaction. An idempotency key stops a double tap from booking twice.',
+      conflict: 'The server answered 409 Conflict and your map was refreshed. Choose another seat.',
+      expired: 'Unpaid seats go back on sale by themselves. Choose a seat to try again.',
+    },
+    ticket: 'Sample ticket',
   },
 } satisfies PortfolioCopy;

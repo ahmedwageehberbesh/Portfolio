@@ -2,25 +2,29 @@ import type { PortfolioCopy } from './types';
 
 export const ar = {
   meta: {
-    title: 'أحمد وجيه — مهندس برمجيات',
+    title: 'أحمد وجيه، مهندس برمجيات',
     description:
       'معرض أعمال مهندس برمجيات يعرض تطوير Flutter، هندسة الخلفية، مشاريع واقعية، ومسار تعلم في بيئة .NET.',
   },
   nav: [
-    { id: 'hero', label: 'الرئيسية' },
-    { id: 'about', label: 'نبذة' },
-    { id: 'skills', label: 'المهارات' },
-    { id: 'learning', label: 'التعلم' },
     { id: 'projects', label: 'المشاريع' },
+    { id: 'skills', label: 'المهارات' },
+    { id: 'about', label: 'نبذة' },
     { id: 'education', label: 'التعليم' },
     { id: 'contact', label: 'تواصل' },
   ],
+  navLabels: {
+    primary: 'الرئيسية',
+    openMenu: 'فتح القائمة',
+    closeMenu: 'إغلاق القائمة',
+  },
   hero: {
-    headline: 'أبني حلولاً برمجية بالكود والإبداع وهندسة الأنظمة.',
+    headline: 'أنا أحمد وجيه. أبني تطبيقات الجوال والأنظمة التي تعمل خلفها.',
     description:
-      'مهندس برمجيات شغوف ببناء تطبيقات عملية، وتصميم أنظمة خلفية موثوقة، وصناعة تجارب رقمية ذات معنى.',
+      'Flutter على الهاتف، وFastAPI وSQL على الخادم. مشروعي الأساسي منصة حجز لشركة نقل بين المدن، ويمكنك هنا تجربة أهم مشكلة فيها: شخصان يريدان المقعد نفسه.',
     viewProjects: 'عرض مشاريعي',
     downloadCv: 'تحميل السيرة الذاتية',
+    contact: 'تواصل معي',
   },
   about: {
     title: 'نبذة عني',
@@ -31,13 +35,16 @@ export const ar = {
     ],
   },
   skills: {
-    title: 'المهارات التقنية',
+    title: 'المهارات، وأين استخدمتها',
     subtitle:
-      'مهارات مُجمّعة حسب المجال. التسميات تميّز ما أعمل به حالياً عما طبّقته في مشاريع—دون نسب إتقان.',
+      'اختر مهارة لترى المشروع الذي استُخدمت فيه ودورها هناك.',
     familiarity: {
       active: 'عمل نشط',
       practical: 'خبرة تطبيقية',
     },
+    noEvidence: 'غير مرتبطة بعد بمشروع معروض هنا.',
+    notInProject: 'لم تُستخدم في هذا المشروع.',
+    readCaseStudy: 'اقرأ دراسة الحالة',
     categories: {
       mobile: 'تطوير الجوال',
       backend: 'تطوير الخلفية',
@@ -46,19 +53,20 @@ export const ar = {
     },
   },
   learning: {
-    title: 'أستكشف حالياً منظومة .NET',
+    title: 'أتعلم الآن: ‎.NET',
     description:
-      'التعلم المستمر جزء أساسي من مسيرتي كمهندس برمجيات. أقوّي الآن مهاراتي في تطوير الخلفية وأوسّع معرفتي بمنظومة Microsoft .NET.',
+      'أقوّي مهاراتي في تطوير الخلفية من خلال منظومة Microsoft .NET. هذا مسار تعلم مستقل عن التقنيات التي أستخدمها في مشاريعي اليوم.',
     statusLegend: {
-      exploring: 'استكشاف',
-      learning: 'تعلم',
+      exploring: 'لاحقاً',
+      learning: 'أتعلمه الآن',
       completed: 'مكتمل',
     },
+    completedCount: 'اكتمل {done} من {total}',
     phases: {
       'phase-01': {
-        title: 'المرحلة 01 — أساسيات C#',
+        title: 'أساسيات C#‎',
         topics: {
-          'csharp-syntax': 'صياغة C#',
+          'csharp-syntax': 'صياغة C#‎',
           'data-types': 'أنواع البيانات والتحكم في التدفق',
           'methods-classes': 'الدوال والفئات',
           oop: 'البرمجة كائنية التوجه',
@@ -67,7 +75,7 @@ export const ar = {
         },
       },
       'phase-02': {
-        title: 'المرحلة 02 — C# متقدم وتصميم البرمجيات',
+        title: 'C#‎ متقدم وتصميم البرمجيات',
         topics: {
           'collections-linq': 'المجموعات وLINQ',
           'exception-handling': 'معالجة الاستثناءات',
@@ -78,7 +86,7 @@ export const ar = {
         },
       },
       'phase-03': {
-        title: 'المرحلة 03 — ASP.NET Core',
+        title: 'ASP.NET Core',
         topics: {
           'aspnet-fundamentals': 'أساسيات ASP.NET Core',
           'dependency-injection': 'حقن التبعيات',
@@ -88,7 +96,7 @@ export const ar = {
         },
       },
       'phase-04': {
-        title: 'المرحلة 04 — الوصول إلى البيانات',
+        title: 'الوصول إلى البيانات',
         topics: {
           'ef-core': 'Entity Framework Core',
           'linq-data': 'LINQ',
@@ -98,7 +106,7 @@ export const ar = {
         },
       },
       'phase-05': {
-        title: 'المرحلة 05 — البنية والممارسات المهنية',
+        title: 'البنية والممارسات المهنية',
         topics: {
           'clean-architecture': 'البنية النظيفة (Clean Architecture)',
           repository: 'نمط المستودع',
@@ -110,17 +118,15 @@ export const ar = {
     },
   },
   projects: {
-    title: 'مشاريع مميزة',
+    title: 'المشاريع',
     subtitle:
-      'أنظمة واقعية ساهمت في بنائها. التفاصيل تعكس مساهمتي؛ الروابط والوسائط تظهر عند توفرها علناً.',
+      'نظاما حجز: أحدهما لشركة نقل واحدة، والآخر تتشاركه عدة أعمال.',
     roleLabel: 'الدور',
     contributionsLabel: 'أبرز المساهمات',
     technologiesLabel: 'التقنيات',
     githubLabel: 'GitHub',
     liveDemoLabel: 'عرض مباشر',
-    screenshotPlaceholder: 'لقطة الشاشة قريباً',
-    exploreCaseStudy: 'استكشف دراسة الحالة الهندسية',
-    conceptualVisualLabel: 'خريطة نظام مفاهيمية',
+    exploreCaseStudy: 'اقرأ دراسة الحالة',
     highlightStatus: {
       implemented: 'مُنفَّذ',
       'in-progress': 'قيد التنفيذ',
@@ -167,11 +173,10 @@ export const ar = {
   },
   education: {
     title: 'التعليم والشهادات',
-    subtitle: 'المسار الأكاديمي وبرامج التطوير المهني.',
     items: {
       'comm-electronics': {
         title: 'هندسة الاتصالات والإلكترونيات',
-        institution: 'GEI Alumni — الجيزة، مصر',
+        institution: 'معهد الجيزة الهندسي، الجيزة، مصر',
         detail: 'بكالوريوس قيد الإتمام (أكتوبر 2023 – حتى الآن).',
       },
       'alx-aice': {
@@ -192,22 +197,31 @@ export const ar = {
     description:
       'أرحّب بالتواصل مع المطورين، واستكشاف الفرص، والعمل على مشاريع برمجية ذات قيمة.',
     emailLabel: 'البريد الإلكتروني',
+    copyEmail: 'نسخ البريد الإلكتروني',
+    copied: 'تم النسخ',
+    location: 'القليوبية، مصر',
     form: {
       name: 'الاسم',
       email: 'بريدك الإلكتروني',
       message: 'الرسالة',
       send: 'إرسال الرسالة',
       sending: 'جاري الإرسال…',
-      success: 'شكراً — وصلت رسالتك وسأرد عليك قريباً.',
+      success: 'تم إرسال الرسالة. سأرد على البريد الذي كتبته.',
       successMailto:
-        'سيُفتح تطبيق البريد والرسالة جاهزة — اضغط إرسال من هناك لتوصلني.',
-      error: 'حدث خطأ. حاول مرة أخرى أو تواصل عبر البريد مباشرة.',
-      setupHint:
-        'لاستقبال الرسائل هنا، أضف web3formsAccessKey أو email في src/content/profile.ts.',
+        'يُفترض أن تطبيق البريد فُتح الآن والرسالة جاهزة. إن لم يُفتح شيء، انسخ بريدي الإلكتروني.',
+      error: 'لم تُرسل الرسالة. ما كتبته ما زال هنا: حاول مرة أخرى أو راسلني بالبريد مباشرة.',
+      openEmailApp: 'فتح في تطبيق البريد',
+      mailtoNote: 'سيُفتح تطبيق البريد لديك والرسالة مكتوبة، ثم ترسلها من هناك.',
+      errors: {
+        name: 'اكتب اسمك.',
+        email: 'اكتب بريداً إلكترونياً مثل name@example.com.',
+        message: 'اكتب رسالة.',
+      },
     },
   },
   footer: {
-    tagline: 'مهندس برمجيات — أبني أنظمة عملية بعناية.',
+    name: 'أحمد وجيه',
+    tagline: 'الكود المصدري لهذا الموقع على',
   },
   language: {
     en: 'English',
@@ -248,5 +262,62 @@ export const ar = {
       role: 'الدور في البنية',
     },
     architectureRequestFlow: 'مسار الطلب',
+    explorer: {
+      hint: 'اختر أي جزء لترى دوره وما يتصل به.',
+      connects: 'يتصل بـ',
+      nodes: {
+        customer: 'تطبيق العملاء',
+        driver: 'تطبيق السائقين',
+        admin: 'تطبيق الإدارة',
+        api: 'FastAPI',
+        usecases: 'حالات الاستخدام والخدمات',
+        repositories: 'المستودعات',
+        mysql: 'MySQL',
+        redis: 'Redis',
+        paymob: 'Paymob',
+        fcm: 'إشعارات FCM',
+      },
+      redis: 'يسرّع قراءات الرحلات المتكررة ويحفظ رموز OTP قصيرة العمر. لا تُخزَّن الحجوزات هنا أبداً.',
+      paymob: 'يستقبل مدفوعات البطاقات والمحافظ، ثم يؤكدها لاحقاً عبر webhook موقّع إلى الـ API.',
+      fcm: 'يوصل الإشعارات إلى تطبيقات الجوال.',
+    },
+  },
+  booking: {
+    label: 'تجربة حجز مقعد',
+    route: 'القاهرة إلى الإسكندرية',
+    note: 'محاكاة ببيانات تجريبية، مبنية على القواعد التي نفذتها في العفيفي ترافيل.',
+    front: 'المقدمة',
+    seat: 'مقعد {n}',
+    seatStates: { free: 'متاح', taken: 'محجوز', selected: 'محدد', held: 'محجوز لك مؤقتاً', confirmed: 'حجزك المؤكد' },
+    legend: { free: 'متاح', yours: 'مقعدك', taken: 'محجوز' },
+    titles: {
+      browsing: 'اختر مقعداً',
+      selected: 'اخترت المقعد {n}',
+      held: 'المقعد {n} محجوز لك مؤقتاً',
+      confirmed: 'تم حجز المقعد {n}',
+      conflict: 'المقعد {n} حُجز قبلك بلحظة',
+      expired: 'انتهى حجزك المؤقت للمقعد {n}',
+    },
+    actions: {
+      hold: 'احجز المقعد مؤقتاً',
+      confirm: 'تأكيد الحجز',
+      release: 'ترك المقعد',
+      rival: 'دع شخصاً آخر يسبقك إليه',
+      rivalHeld: 'دع شخصاً آخر يحاول حجزه',
+      again: 'احجز مقعداً آخر',
+    },
+    timeLeft: 'الوقت المتبقي',
+    server: 'على الخادم',
+    explain: {
+      browsing: 'خريطة المقاعد مجرد صورة. الخادم هو من يقرر لمن المقعد.',
+      selected: 'لم يُحجز شيء بعد. ما زال بإمكان عميل آخر أن يسبقك إلى هذا المقعد.',
+      rivalWaiting: 'أخذه عميل آخر الآن، وخريطتك لا تعرف ذلك بعد. جرّب حجز المقعد.',
+      held: 'يُقفل صف المقعد أثناء تسجيل الحجز المؤقت، فيفوز به عميل واحد فقط. مدة الحجز هنا قصيرة لترى انتهاءها.',
+      protected: 'حاول عميل آخر وتلقى 409 Conflict. حجزك المؤقت يحمي المقعد.',
+      confirmed: 'يُحفظ الحجز في معاملة واحدة، ويمنع مفتاح idempotency تكرار الحجز عند الضغط مرتين.',
+      conflict: 'ردّ الخادم بـ 409 Conflict وتحدّثت خريطتك. اختر مقعداً آخر.',
+      expired: 'المقاعد غير المدفوعة تعود للبيع تلقائياً. اختر مقعداً للمحاولة من جديد.',
+    },
+    ticket: 'تذكرة تجريبية',
   },
 } satisfies PortfolioCopy;

@@ -1,15 +1,13 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'secondary';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-white hover:bg-accent/90',
-  secondary:
-    'border border-border bg-bg-card text-text-primary hover:bg-bg-muted',
-  ghost: 'text-text-secondary hover:text-text-primary',
+  primary: 'bg-seat text-ink hover:bg-seat-strong',
+  secondary: 'border border-current hover:bg-bg-muted',
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -30,12 +28,7 @@ interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode;
 }
 
-export function ButtonLink({
-  variant = 'primary',
-  className = '',
-  children,
-  ...props
-}: ButtonLinkProps) {
+export function ButtonLink({ variant = 'primary', className = '', children, ...props }: ButtonLinkProps) {
   return (
     <a className={`${base} ${variants[variant]} ${className}`} {...props}>
       {children}

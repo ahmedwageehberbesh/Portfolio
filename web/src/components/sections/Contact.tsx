@@ -1,211 +1,196 @@
-import { Mail, Send } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 
 import { profile } from '../../content';
 import { useLanguage } from '../../context/LanguageContext';
 import { Section } from '../layout/Section';
-import { SectionHeading } from '../ui/SectionHeading';
-import { Reveal } from '../ui/Reveal';
 import { Button } from '../ui/Button';
-import { IconGithub, IconLinkedin } from '../ui/SocialIcons';
+import { SectionHeading } from '../ui/SectionHeading';
 
-type FormStatus = 'idle' | 'sending' | 'success' | 'mailto' | 'error' | 'setup';
+type FormStatus = 'idle' | 'sending' | 'success' | 'mailto' | 'error';
+type Field = 'name' | 'email' | 'message';
+
+const fields: Field[] = ['name', 'email', 'message'];
+const sendsDirectly = Boolean(profile.web3formsAccessKey);
 
 export function Contact() {
   const { copy } = useLanguage();
+  const t = copy.contact.form;
   const [status, setStatus] = useState<FormStatus>('idle');
-
-  const canSendViaApi = Boolean(profile.web3formsAccessKey);
-  const canSendViaMailto = Boolean(profile.email);
+  const [invalid, setInvalid] = useState<Field[]>([]);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === 'sending') return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    const name = String(data.get('name') ?? '').trim();
-    const from = String(data.get('email') ?? '').trim();
-    const message = String(data.get('message') ?? '').trim();
+    const value = (name: string) => String(data.get(name) ?? '').trim();
+    const [name, email, message] = fields.map(value) as [string, string, string];
 
-    if (!name || !from || !message) return;
-
-    if (canSendViaApi) {
-      setStatus('sending');
-      try {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: profile.web3formsAccessKey,
-            name,
-            email: from,
-            message,
-            subject: `Portfolio — ${name}`,
-          }),
-        });
-        const result = (await response.json()) as { success?: boolean };
-        if (result.success) {
-          setStatus('success');
-          form.reset();
-        } else {
-          setStatus('error');
-        }
-      } catch {
-        setStatus('error');
-      }
+    const missing = fields.filter((field) =>
+      field === 'email' ? !/^\S+@\S+\.\S+$/.test(email) : !value(field),
+    );
+    setInvalid(missing);
+    if (missing[0]) {
+      setStatus('idle');
+      form.querySelector<HTMLElement>(`[name="${missing[0]}"]`)?.focus();
       return;
     }
 
-    if (canSendViaMailto) {
-      const subject = encodeURIComponent(`Portfolio contact — ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${from}\n\n${message}`);
+    if (!sendsDirectly) {
+      // We cannot know whether the message was sent, so the text stays in the form.
+      const subject = encodeURIComponent(`Portfolio message from ${name}`);
+      const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
       setStatus('mailto');
-      form.reset();
       return;
     }
 
-    setStatus('setup');
+    setStatus('sending');
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: profile.web3formsAccessKey,
+          name,
+          email,
+          message,
+          subject: `Portfolio message from ${name}`,
+          // Hidden field: people leave it empty, and Web3Forms drops messages where bots tick it.
+          botcheck: data.get('botcheck') !== null,
+        }),
+      });
+      const result = (await response.json()) as { success?: boolean };
+      if (!result.success) throw new Error('Message rejected');
+      setStatus('success');
+      form.reset();
+    } catch {
+      setStatus('error');
+    }
   };
 
-  const links = [
-    { href: profile.email ? `mailto:${profile.email}` : '', icon: Mail, label: copy.contact.emailLabel },
-    { href: profile.linkedin, icon: IconLinkedin, label: 'LinkedIn' },
-    { href: profile.github, icon: IconGithub, label: 'GitHub' },
-  ].filter((l) => l.href);
+  const onInput = (event: FormEvent<HTMLFormElement>) => {
+    const { name } = event.target as HTMLInputElement;
+    setInvalid((current) => (current.includes(name as Field) ? current.filter((f) => f !== name) : current));
+    if (status !== 'sending') setStatus('idle');
+  };
 
-  const statusMessage =
-    status === 'success'
-      ? copy.contact.form.success
-      : status === 'mailto'
-        ? copy.contact.form.successMailto
-        : status === 'error'
-        ? copy.contact.form.error
-        : status === 'setup'
-          ? copy.contact.form.setupHint
-          : null;
+  const statusMessage = {
+    idle: '',
+    sending: '',
+    success: t.success,
+    mailto: t.successMailto,
+    error: t.error,
+  }[status];
 
   return (
-    <Section id="contact" className="border-t border-border bg-bg-muted" ariaLabel={copy.contact.title}>
-      <SectionHeading
-        title={copy.contact.headline}
-        subtitle={copy.contact.description}
-        align="center"
-      />
-
-      <Reveal className="mx-auto w-full max-w-lg">
-        <form
-          onSubmit={onSubmit}
-          className="rounded-xl border border-border bg-bg-card p-6 md:p-8"
-        >
-          <ContactField
-            id="contact-name"
-            label={copy.contact.form.name}
-            name="name"
-            required
-            autoComplete="name"
-          />
-          <ContactField
-            id="contact-email"
-            label={copy.contact.form.email}
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-          />
-          <ContactField
-            id="contact-message"
-            label={copy.contact.form.message}
-            name="message"
-            as="textarea"
-            required
-          />
-          <Button
-            type="submit"
-            className="mt-1 w-full"
-            disabled={status === 'sending'}
-          >
-            <Send className="size-4" aria-hidden />
-            {status === 'sending' ? copy.contact.form.sending : copy.contact.form.send}
-          </Button>
-          {statusMessage ? (
-            <p
-              className={`mt-4 text-sm leading-relaxed ${status === 'error' || status === 'setup' ? 'text-amber-600 dark:text-amber-400' : 'text-text-secondary'}`}
-              role="status"
+    <Section id="contact" ariaLabel={copy.contact.title}>
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <SectionHeading title={copy.contact.headline} subtitle={copy.contact.description} />
+          <div className="-mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 md:-mt-6">
+            <a
+              href={`mailto:${profile.email}`}
+              className="break-all text-lg font-semibold underline decoration-seat decoration-4 underline-offset-8"
+              dir="ltr"
             >
-              {statusMessage}
-            </p>
-          ) : null}
-        </form>
-      </Reveal>
+              {profile.email}
+            </a>
+            <CopyEmail />
+          </div>
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium text-accent">
+            <a className="underline underline-offset-4" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a className="underline underline-offset-4" href={profile.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </p>
+          <p className="mt-4 text-text-secondary">{copy.contact.location}</p>
+        </div>
 
-      {links.length > 0 ? (
-        <Reveal delay={0.06} className="mx-auto mt-10 flex max-w-lg flex-col items-center gap-3">
-          <h3 className="text-sm font-semibold text-text-primary">{copy.contact.title}</h3>
-          <ul className="flex flex-wrap justify-center gap-4">
-            {links.map(({ href, icon: Icon, label }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target={href.startsWith('mailto') ? undefined : '_blank'}
-                  rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                  className="inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-text-primary"
-                >
-                  <Icon className="size-4 text-accent" aria-hidden />
-                  <span>{href.startsWith('mailto') ? profile.email : label}</span>
-                </a>
-              </li>
+        <form onSubmit={onSubmit} onInput={onInput} noValidate className="rounded-2xl bg-bg-card p-6 sm:p-8">
+          <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden />
+          <div className="flex flex-col gap-5">
+            {fields.map((field) => (
+              <ContactField
+                key={field}
+                name={field}
+                label={t[field]}
+                error={invalid.includes(field) ? t.errors[field] : undefined}
+              />
             ))}
-          </ul>
-        </Reveal>
-      ) : null}
+          </div>
+          <Button type="submit" className="mt-6 w-full" disabled={status === 'sending'}>
+            {status === 'sending' ? t.sending : sendsDirectly ? t.send : t.openEmailApp}
+          </Button>
+          {sendsDirectly ? null : <p className="mt-3 text-sm text-text-secondary">{t.mailtoNote}</p>}
+          <p
+            role="status"
+            className={`mt-3 text-sm font-medium empty:hidden ${status === 'error' ? 'text-stop' : 'text-go'}`}
+          >
+            {statusMessage}
+          </p>
+        </form>
+      </div>
     </Section>
   );
 }
 
-function ContactField({
-  id,
-  label,
-  name,
-  type = 'text',
-  as,
-  required,
-  autoComplete,
-}: {
-  id: string;
-  label: string;
-  name: string;
-  type?: string;
-  as?: 'textarea';
-  required?: boolean;
-  autoComplete?: string;
-}) {
-  const className =
-    'mt-1.5 w-full rounded-lg border border-border bg-bg-muted px-3 py-2.5 text-text-primary placeholder:text-text-secondary/60 focus-visible:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent';
+function CopyEmail() {
+  const { copy } = useLanguage();
+  const [copied, setCopied] = useState(false);
+
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      /* Clipboard blocked: the address is visible next to the button. */
+    }
+  };
 
   return (
-    <div className="mb-4">
-      <label htmlFor={id} className="text-sm font-medium text-text-primary">
+    <button
+      type="button"
+      onClick={onCopy}
+      className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-bg-muted"
+    >
+      {copied ? <Check className="size-4 text-go" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+      <span aria-live="polite">{copied ? copy.contact.copied : copy.contact.copyEmail}</span>
+    </button>
+  );
+}
+
+function ContactField({ name, label, error }: { name: Field; label: string; error?: string }) {
+  const id = `contact-${name}`;
+  const shared = {
+    id,
+    name,
+    required: true,
+    'aria-invalid': Boolean(error),
+    'aria-describedby': error ? `${id}-error` : undefined,
+    className:
+      'mt-1.5 w-full rounded-md border border-text-secondary/60 bg-bg-primary px-3 py-2.5 aria-[invalid=true]:border-stop',
+  };
+
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      {as === 'textarea' ? (
-        <textarea
-          id={id}
-          name={name}
-          rows={5}
-          required={required}
-          className={className}
-          autoComplete={autoComplete}
-        />
+      {name === 'message' ? (
+        <textarea {...shared} rows={5} />
       ) : (
-        <input
-          id={id}
-          name={name}
-          type={type}
-          required={required}
-          className={className}
-          autoComplete={autoComplete}
-        />
+        <input {...shared} type={name === 'email' ? 'email' : 'text'} autoComplete={name} />
       )}
+      {error ? (
+        <p id={`${id}-error`} className="mt-1 text-sm font-medium text-stop">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

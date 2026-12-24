@@ -11,8 +11,8 @@ export function ChallengeCard({
   labels: Record<(typeof fields)[number], string>;
 }) {
   return (
-    <CaseStudyCard className="border-accent/20 bg-gradient-to-br from-bg-card to-bg-muted/40">
-      <h3 className="font-display text-lg font-semibold text-text-primary">{item.title}</h3>
+    <CaseStudyCard>
+      <h3 className="text-lg font-semibold text-text-primary">{item.title}</h3>
       <dl className="mt-4 space-y-3 text-sm">
         {fields.map((key) => (
           <div key={key}>

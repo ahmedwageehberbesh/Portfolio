@@ -1,9 +1,10 @@
 import type { CaseStudyId } from './case-studies';
 
+export type ProjectId = 'afifi-travel' | 'nasq';
+
 export interface ProjectData {
-  id: string;
+  id: ProjectId;
   technologies: string[];
-  screenshot: string;
   github: string;
   live: string;
   /** When set, project card links to the engineering case study route. */
@@ -14,7 +15,6 @@ export const projects: ProjectData[] = [
   {
     id: 'afifi-travel',
     technologies: ['Flutter', 'Dart', 'Python', 'FastAPI', 'MySQL', 'Redis', 'Docker'],
-    screenshot: '',
     github: '',
     live: '',
     caseStudyId: 'afifi-travel',
@@ -22,7 +22,6 @@ export const projects: ProjectData[] = [
   {
     id: 'nasq',
     technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Redis'],
-    screenshot: '',
     github: '',
     live: '',
   },
