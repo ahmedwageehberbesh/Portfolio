@@ -43,6 +43,20 @@ export default function App() {
     else if (!firstLoad) window.scrollTo({ top: 0, behavior: 'instant' });
 
     if (pageChanged && !firstLoad) document.getElementById('main')?.focus({ preventScroll: true });
+
+    if (!target || document.fonts.status !== 'loading') return;
+
+    // The web font changes text heights when it arrives, which moves the target. Scroll to it
+    // again, unless the visitor has started scrolling on their own.
+    const cancel = new AbortController();
+    for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+      window.addEventListener(type, () => cancel.abort(), { signal: cancel.signal, passive: true });
+    }
+    void document.fonts.ready.then(() => {
+      if (!cancel.signal.aborted) target.scrollIntoView();
+      cancel.abort();
+    });
+    return () => cancel.abort();
   }, [id, section]);
 
   return (
