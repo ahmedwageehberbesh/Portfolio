@@ -57,7 +57,7 @@ Replace `web/public/images/ahmed-wageeh.jpg`. The page shows only head and shoul
 
 ## Update the CV
 
-Edit `cv.ts`, then run `npm run generate:cv` in `web/`. `phone` and each project's `dates` are printed only when filled in. The command warns you if the CV grows past one page.
+Edit `cv.ts`, then run `npm run generate:cv` in `web/`. Work goes in `experience` and other projects in `projects`. The phone number is public, because anyone can download the CV; leave `phone` empty to hide it. The command warns you if the CV grows past one page.
 
 The CV is made for applicant tracking systems (ATS), the software companies use to scan CVs: one column, real text, common section names, no icons, tables or images. Keep it that way when you change `scripts/generate-cv-pdf.ts`. To see what such a system reads, run `pdftotext -enc UTF-8 public/cv/Ahmed-Wageeh-CV.pdf -` in Git Bash.
 

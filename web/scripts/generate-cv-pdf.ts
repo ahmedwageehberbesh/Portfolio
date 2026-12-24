@@ -98,6 +98,17 @@ function contactLine(items: { text: string; link?: string }[]) {
   }
 }
 
+function entries(items: typeof atsCv.experience) {
+  items.forEach((item, i) => {
+    if (i > 0) doc.y += 6;
+    line(item.title, { font: BOLD, size: 11 });
+    line(`${item.detail} | ${item.dates}`, { color: MUTED });
+    labelled('Technologies', item.technologies);
+    doc.y += 1;
+    item.bullets.forEach(bullet);
+  });
+}
+
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
 
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
@@ -122,16 +133,11 @@ line(atsCv.summary);
 section('Skills');
 for (const [label, items] of atsCv.skills) labelled(label!, items!);
 
+section('Experience');
+entries(atsCv.experience);
+
 section('Projects');
-atsCv.projects.forEach((project, i) => {
-  if (i > 0) doc.y += 6;
-  line(project.name, { font: BOLD, size: 11 });
-  const meta = [project.role, project.dates].filter(Boolean).join(' | ');
-  if (meta) line(meta, { color: MUTED });
-  labelled('Technologies', project.technologies);
-  doc.y += 1;
-  project.bullets.forEach(bullet);
-});
+entries(atsCv.projects);
 
 section('Education');
 for (const entry of atsCv.education) {

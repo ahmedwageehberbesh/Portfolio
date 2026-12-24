@@ -5,19 +5,20 @@
  * names, and each technology spelled the way job adverts spell it. Keep it to
  * one page, and only list what the projects or certificates support.
  */
-interface CvProject {
-  name: string;
-  /** For example 'March 2025 - Present'. Printed only when filled in. */
+interface CvEntry {
+  title: string;
+  /** Printed under the title, for example what the company or product does. */
+  detail: string;
+  /** For example 'March 2025 - Present'. */
   dates: string;
-  role: string;
   technologies: string;
   bullets: string[];
 }
 
 export const atsCv = {
   fileName: 'Ahmed-Wageeh-CV.pdf',
-  /** For example '+20 100 000 0000'. This file is public. Printed only when filled in. */
-  phone: '',
+  /** Public: anyone can download this CV. Leave empty to print no number. */
+  phone: '+20 112 516 4538',
   summary:
     'Software Engineer who builds mobile applications with Flutter and backend services with Python and FastAPI. Designed and built a production transportation booking platform end to end: three Flutter apps, REST APIs, a MySQL database, authentication and online payments. Communications and Electronics Engineering student, currently learning C# and ASP.NET Core.',
   skills: [
@@ -29,11 +30,11 @@ export const atsCv = {
     ['Practices', 'Object-Oriented Programming (OOP), Clean Architecture, MVVM, Repository Pattern'],
     ['Currently learning', 'C#, .NET, ASP.NET Core, Entity Framework Core'],
   ],
-  projects: [
+  experience: [
     {
-      name: 'Afifi Travel, Transportation and Booking Platform',
-      dates: '',
-      role: 'Software Engineer (mobile, backend and database)',
+      title: 'Software Engineer, Afifi Travel',
+      detail: 'Intercity transportation and booking platform',
+      dates: 'July 2025 - Present',
       technologies: 'Flutter, Dart, Python, FastAPI, MySQL, Redis, Docker, Paymob',
       bullets: [
         'Designed and built three bilingual Flutter applications for customers, drivers and operations staff.',
@@ -44,21 +45,23 @@ export const atsCv = {
         'Built QR code boarding for drivers and PDF passenger lists for operations staff.',
       ],
     },
+  ] as CvEntry[],
+  projects: [
     {
-      name: 'NASQ, Multi-Tenant SaaS Booking Platform',
-      dates: '',
-      role: '',
+      title: 'NASQ',
+      detail: 'Multi-tenant SaaS booking platform',
+      dates: 'November 2026 - Present',
       technologies: 'Python, FastAPI, PostgreSQL, Redis',
       bullets: [
-        'Worked on a multi-tenant backend that serves multiple booking businesses from shared infrastructure.',
-        'Covered tenant and branch management, reservation workflows, user authentication and the PostgreSQL data model.',
+        'Building a multi-tenant backend that serves multiple booking businesses from shared infrastructure.',
+        'Working on tenant and branch management, reservations, authentication and the PostgreSQL data model.',
       ],
     },
-  ] satisfies CvProject[] as CvProject[],
+  ] as CvEntry[],
   education: [
     {
       title: "Bachelor's Degree in Communications and Electronics Engineering (in progress)",
-      detail: 'GEI Alumni, Giza, Egypt | October 2023 - Present',
+      detail: 'Giza Engineering Institute, Giza, Egypt | October 2023 - Present',
     },
   ],
   certifications: [

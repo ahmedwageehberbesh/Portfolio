@@ -176,7 +176,7 @@ export const en = {
     items: {
       'comm-electronics': {
         title: 'Communications & Electronics Engineering',
-        institution: 'GEI Alumni — Giza, Egypt',
+        institution: 'Giza Engineering Institute, Giza, Egypt',
         detail: "Bachelor's degree in progress (October 2023 – present).",
       },
       'alx-aice': {

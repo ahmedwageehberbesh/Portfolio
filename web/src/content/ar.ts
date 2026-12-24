@@ -176,7 +176,7 @@ export const ar = {
     items: {
       'comm-electronics': {
         title: 'هندسة الاتصالات والإلكترونيات',
-        institution: 'GEI Alumni — الجيزة، مصر',
+        institution: 'معهد الجيزة الهندسي، الجيزة، مصر',
         detail: 'بكالوريوس قيد الإتمام (أكتوبر 2023 – حتى الآن).',
       },
       'alx-aice': {
